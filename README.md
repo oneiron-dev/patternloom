@@ -1,4 +1,4 @@
-# minicycle
+# patternloom
 
 A clean-room, MIT-licensed parser for a Tidal/Strudel-style music **mini-notation**.
 
@@ -9,7 +9,7 @@ A clean-room, MIT-licensed parser for a Tidal/Strudel-style music **mini-notatio
 
 ## What this is
 
-`minicycle` turns a compact textual rhythm/pattern language — sequences, rests,
+`patternloom` turns a compact textual rhythm/pattern language — sequences, rests,
 subdivisions, alternation, polymeter, euclidean rhythms, and the usual chain of
 pattern combinators — into a queryable **`Pattern`**: a pure function of time
 that, given a time window, returns the ordered events occurring in it. That

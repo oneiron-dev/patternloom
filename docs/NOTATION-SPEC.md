@@ -1,4 +1,4 @@
-# minicycle Notation Specification
+# patternloom Notation Specification
 
 This document specifies the **documented surface notation** of a Tidal/Strudel-style music mini-notation: the textual rhythm/pattern language a user types as a string, plus the chainable combinator surface that wraps it. The **cycle** is the fundamental unit of time — a pattern is a pure function from a time window (measured in cycles) to the events occurring in it; nothing here is measured in seconds (seconds are a tempo-dependent rendering set by a downstream scheduler). This spec is **clean-room**: it is derived entirely from public documentation (prose, reference pages, tutorials, and one academic paper) describing *what the notation means*, never from any library's source code. Every feature cites its documentation source; the full provenance is in [`SOURCES.md`](SOURCES.md).
 
@@ -377,7 +377,7 @@ bd!3 sd     -- 4 slots: bd  bd  bd  sd
 
 ### Which operator arguments may be patterned
 
-The docs are uneven about which postfix arguments accept a *pattern* (e.g. `<2 3>`) rather than a literal number. To give a parser one consistent rule, minicycle separates **what the documentation shows** from **what the API admits**:
+The docs are uneven about which postfix arguments accept a *pattern* (e.g. `<2 3>`) rather than a literal number. To give a parser one consistent rule, patternloom separates **what the documentation shows** from **what the API admits**:
 
 | Operator | Literal arg | Decimal arg | Patterned arg (e.g. `<2 3>`) |
 |---|---|---|---|
@@ -427,7 +427,7 @@ Cycle 1 → `e5`, cycle 2 → `b4`, cycle 3 → `d5`, cycle 4 → `c5`, then rep
 
 Also bare `{a b c}` (steps-per-cycle inferred).
 
-**Meaning** — Curly braces denote **polymeter**: every element shares one uniform pulse/step duration, but the group's length is independent of the cycle. Unlike `[ ]` (which squashes its contents to fit one slot), `{ }` keeps each element at the same step duration. `%n` explicitly sets how many steps are emitted **per cycle**. If the list has more than `n` elements, it **loops**: it takes `n` steps this cycle, then continues where it left off next cycle, rotating its content across cycles. Without `%n`, the steps-per-cycle defaults to the **length of the (first/left) pattern** — i.e. the number of top-level steps in the first layer (a nested group counts as one step). This is the default minicycle adopts; the documented cross-dialect wrinkle is recorded in the [Ambiguities](#ambiguities--open-questions).
+**Meaning** — Curly braces denote **polymeter**: every element shares one uniform pulse/step duration, but the group's length is independent of the cycle. Unlike `[ ]` (which squashes its contents to fit one slot), `{ }` keeps each element at the same step duration. `%n` explicitly sets how many steps are emitted **per cycle**. If the list has more than `n` elements, it **loops**: it takes `n` steps this cycle, then continues where it left off next cycle, rotating its content across cycles. Without `%n`, the steps-per-cycle defaults to the **length of the (first/left) pattern** — i.e. the number of top-level steps in the first layer (a nested group counts as one step). This is the default patternloom adopts; the documented cross-dialect wrinkle is recorded in the [Ambiguities](#ambiguities--open-questions).
 
 **Example**
 
@@ -541,7 +541,7 @@ bd(3,8,2)  ->  ~ x ~ ~ x ~ x ~
 
 > **Source.** [tidalcycles.org/docs/reference/mini_notation](https://tidalcycles.org/docs/reference/mini_notation/); [strudel.cc/learn/mini-notation](https://strudel.cc/learn/mini-notation/).
 
-> **Note (rotation sign).** The rotation direction/sign wording differs between docs (Tidal: "moving the pattern left by the number of steps"; Strudel: sets the "starting position"). The notation docs do **not** make the two dialects' sign convention explicit, and Strudel's sign is unverified from prose alone. The only authoritative disambiguator in the documentation is Tidal's box example `(3,8,2) → ~x~~x~x~` (above), which shows a **positive offset rotating the pattern earlier / left**. Because the notation docs leave this genuinely under-determined, the *binding* engineering decision is recorded once in [`INTERFACE.md` §7](INTERFACE.md), which adopts that left-rotation convention for minicycle; this spec documents the underlying ambiguity (see [Ambiguities](#ambiguities--open-questions)). The two documents agree: the notation is ambiguous, and the box example is the chosen tie-breaker.
+> **Note (rotation sign).** The rotation direction/sign wording differs between docs (Tidal: "moving the pattern left by the number of steps"; Strudel: sets the "starting position"). The notation docs do **not** make the two dialects' sign convention explicit, and Strudel's sign is unverified from prose alone. The only authoritative disambiguator in the documentation is Tidal's box example `(3,8,2) → ~x~~x~x~` (above), which shows a **positive offset rotating the pattern earlier / left**. Because the notation docs leave this genuinely under-determined, the *binding* engineering decision is recorded once in [`INTERFACE.md` §7](INTERFACE.md), which adopts that left-rotation convention for patternloom; this spec documents the underlying ambiguity (see [Ambiguities](#ambiguities--open-questions)). The two documents agree: the notation is ambiguous, and the box example is the chosen tie-breaker.
 
 ---
 
@@ -833,7 +833,7 @@ s("c e g")      -- c,e,g are (would be) sample names
 
 ## Ambiguities & open questions
 
-Collected for the parser/engine designer. Each item is something the public docs left unclear or contradictory; resolving them requires a design decision (and, where dialects diverge, choosing a target dialect — minicycle most resembles the **Strudel** JS dialect).
+Collected for the parser/engine designer. Each item is something the public docs left unclear or contradictory; resolving them requires a design decision (and, where dialects diverge, choosing a target dialect — patternloom most resembles the **Strudel** JS dialect).
 
 ### Lexing / whitespace
 
@@ -866,13 +866,13 @@ Collected for the parser/engine designer. Each item is something the public docs
 ### Alternation / polymeter
 
 - **Nested `<...>` advance rate.** Whether a `<...>` nested at depth advances on the outer cycle or on its own local step rate is not stated (only top-level examples are given). Same open question for `<...>*n` sub-cycle timing.
-- **Polymeter no-`%n` default — cross-dialect contradiction (resolved here).** Tidal documents the default steps-per-cycle as "the length of the first/left pattern"; Strudel's `polymeter()` *constructor* prose implies "LCM of all layer lengths." These **differ** for `{a b, c d e}` without `%n`. **Decision:** for the bare `{...}` mini-notation form, minicycle uses the **first/left pattern's length** (the rule the mini-notation reference and stepwise pages state for the notation form); the LCM phrasing describes the `polymeter()` *function* default and is not applied to the bare-brace notation. §9 reflects this; flagged here because the upstream docs do not speak with one voice.
+- **Polymeter no-`%n` default — cross-dialect contradiction (resolved here).** Tidal documents the default steps-per-cycle as "the length of the first/left pattern"; Strudel's `polymeter()` *constructor* prose implies "LCM of all layer lengths." These **differ** for `{a b, c d e}` without `%n`. **Decision:** for the bare `{...}` mini-notation form, patternloom uses the **first/left pattern's length** (the rule the mini-notation reference and stepwise pages state for the notation form); the LCM phrasing describes the `polymeter()` *function* default and is not applied to the bare-brace notation. §9 reflects this; flagged here because the upstream docs do not speak with one voice.
 - **Bare-`{}` step counting.** Consistent with the decision above, a nested group inside `{}` (e.g. `[b c]`) counts as **one** step when inferring the no-`%n` step count (per the stepwise page's "counted at the top level").
 - **Strudel page omission.** `{}`/`%n` is absent from Strudel's primary `/learn/mini-notation/` page (it lives on `/learn/factories/` and `/learn/stepwise/`). Treat polymeter as canonical despite the page-level gap.
 
 ### Euclidean
 
-- **Rotation sign/direction — cross-dialect disagreement (decision in `INTERFACE.md`).** Tidal: "move left by `o`"; Strudel: sets "starting position" (sign unstated). The notation docs do not make the two agree, and Strudel's sign is unverified from prose. The Tidal box example `(3,8,2) → ~x~~x~x~` is the only authoritative disambiguator and shows a positive offset rotating **left/earlier**. minicycle adopts that convention as its binding decision in [`INTERFACE.md` §7](INTERFACE.md); this spec records the notation-level ambiguity. (The two documents are consistent: ambiguous notation, box example as tie-breaker.)
+- **Rotation sign/direction — cross-dialect disagreement (decision in `INTERFACE.md`).** Tidal: "move left by `o`"; Strudel: sets "starting position" (sign unstated). The notation docs do not make the two agree, and Strudel's sign is unverified from prose. The Tidal box example `(3,8,2) → ~x~~x~x~` is the only authoritative disambiguator and shows a positive offset rotating **left/earlier**. patternloom adopts that convention as its binding decision in [`INTERFACE.md` §7](INTERFACE.md); this spec records the notation-level ambiguity. (The two documents are consistent: ambiguous notation, box example as tie-breaker.)
 - **Left operand / base pattern.** Documented examples only ever show a single atom/word to the left of `(...)`. Whether the value placed on each onset may itself be a sub-pattern or stack (`[bd cp](3,8)`) is undefined; treat the left operand as one step until verified.
 - **Starting phase.** Whether step 0 is always an onset at offset 0 is implied by examples but not stated as a rule.
 - **Index overflow.** Behavior when a `name:index` exceeds the folder's file count is hinted (the absurd `cp:1238129038123` example) but wrapping/modulo is never stated. Whether the index may itself be a pattern is uncovered.

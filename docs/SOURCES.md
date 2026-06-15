@@ -1,13 +1,13 @@
 # Sources & Provenance
 
-This document is the provenance / audit trail for the `minicycle` notation
+This document is the provenance / audit trail for the `patternloom` notation
 specification (`docs/NOTATION-SPEC.md`, `docs/GRAMMAR.md`, `docs/INTERFACE.md`).
 It records every source consulted while writing the spec and, for each source,
 exactly **what was taken** from it.
 
 ## Clean-room statement
 
-The `minicycle` specification was derived **solely from public documentation,
+The `patternloom` specification was derived **solely from public documentation,
 academic papers, and blog/tutorial posts that describe the NOTATION** — its
 syntax, its semantics, and the textual examples those documents present to their
 readers. **No Strudel or TidalCycles SOURCE CODE was read, fetched, cloned,
@@ -21,7 +21,7 @@ plain textual notation *examples* were used.
 
 This is a deliberate legal posture. The **notation** — a syntax (what the
 characters mean) plus its semantics and example strings — is not copyrightable;
-a library's particular **implementation** of that notation is. `minicycle`
+a library's particular **implementation** of that notation is. `patternloom`
 stays strictly on the documentation side of that line: it captures *what the
 notation means*, never *how any library implements it*. Any type signatures
 that appear in the spec (e.g. "a Pattern is a function from a time arc to a list
@@ -30,9 +30,9 @@ copied implementation code.
 
 The two upstream projects are credited as the originators of the notation this
 spec describes: **TidalCycles** (Alex McLean and contributors) and **Strudel**
-(the Strudel project). `minicycle` is an independent, MIT-licensed, clean-room
+(the Strudel project). `patternloom` is an independent, MIT-licensed, clean-room
 reimplementation of a *compatible notation*, not a port. Where the two dialects
-disagree, the spec follows **Strudel** (the dialect `minicycle` most resembles)
+disagree, the spec follows **Strudel** (the dialect `patternloom` most resembles)
 and flags any point that is unverified in that dialect rather than silently
 adopting the Tidal behavior — see the **Provenance & clean-room notes** section
 below.
@@ -135,7 +135,7 @@ implementation's behavior.
   example `(3,8,2) = ~x~~x~x~` authoritatively fixes the rotation direction
   **for the Tidal dialect**. Strudel describes the third argument only as a
   "starting position" with no stated sign, so for the Strudel-leaning dialect
-  `minicycle` targets, the sign is treated as **unverified**: the spec flags it
+  `patternloom` targets, the sign is treated as **unverified**: the spec flags it
   for confirmation against Strudel before a hard left-vs-right rotation is
   committed, rather than importing Tidal's direction by default.
 
@@ -172,7 +172,7 @@ routine is the MIT-licensed npm package **`euclidean-rhythms`**:
 
 - <https://www.npmjs.com/package/euclidean-rhythms>
 
-Its MIT license is compatible with shipping `minicycle` inside a closed
+Its MIT license is compatible with shipping `patternloom` inside a closed
 application. Using a generic, independently-licensed Bjorklund implementation
 also keeps the Euclidean feature on the clean-room side of the line: the
 algorithm is public mathematics, not a Strudel/Tidal implementation. **This

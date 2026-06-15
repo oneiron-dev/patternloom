@@ -1,6 +1,6 @@
 # Mini-Notation Grammar
 
-The grammar below specifies the **mini-notation string** — the textual rhythm/pattern language that `minicycle` parses (e.g. `"bd [hh hh] <sd cp> bd(3,8)"`). It is the parser target: the input is a string, the output is a syntax tree that a later stage lowers into a queryable `Pattern` (see [`INTERFACE.md`](INTERFACE.md) for the runtime contract and [`NOTATION-SPEC.md`](NOTATION-SPEC.md) for the surface notation in prose).
+The grammar below specifies the **mini-notation string** — the textual rhythm/pattern language that `patternloom` parses (e.g. `"bd [hh hh] <sd cp> bd(3,8)"`). It is the parser target: the input is a string, the output is a syntax tree that a later stage lowers into a queryable `Pattern` (see [`INTERFACE.md`](INTERFACE.md) for the runtime contract and [`NOTATION-SPEC.md`](NOTATION-SPEC.md) for the surface notation in prose).
 
 This grammar describes the *notation* (syntax + intended meaning), not any library's implementation. It was derived from public documentation of Tidal/Strudel-style mini-notation; no Strudel or TidalCycles source code was consulted (provenance in [`SOURCES.md`](SOURCES.md)). It deliberately covers **only the pattern string**, not the surrounding function chain (`note(...)`, `.fast(2)`, `.jux(rev)`, etc.) — those are an API surface, not part of the notation grammar, and live in `INTERFACE.md`.
 
@@ -9,7 +9,7 @@ Where the documentation was silent or contradictory, a concrete choice is made h
 - **Parse decisions** — resolved *in this grammar* (a token shape, a precedence, an associativity).
 - **Lowering / semantic decisions** — deliberately *not* encoded here because they concern timing, not structure; the grammar records the structure and the downstream lowering stage resolves the meaning. Where this spec set has already resolved such a decision (e.g. Euclid rotation sign, continuous sample point), the resolution lives in `NOTATION-SPEC.md` / `INTERFACE.md` and is cross-referenced below rather than re-litigated.
 
-Target dialect: where Tidal and Strudel diverge, **minicycle most resembles the Strudel JS dialect** (consistent with `NOTATION-SPEC.md` §16 and `INTERFACE.md`). Features documented for only one dialect are flagged so an implementer can gate them.
+Target dialect: where Tidal and Strudel diverge, **patternloom most resembles the Strudel JS dialect** (consistent with `NOTATION-SPEC.md` §16 and `INTERFACE.md`). Features documented for only one dialect are flagged so an implementer can gate them.
 
 ---
 
@@ -19,7 +19,7 @@ The grammar is written in a PEG flavour: `/` is ordered choice (first match wins
 
 ```peg
 (* ─────────────────────────────────────────────────────────────────────
-   minicycle mini-notation — pattern string grammar
+   patternloom mini-notation — pattern string grammar
    Entry point: pattern
    ───────────────────────────────────────────────────────────────────── *)
 
@@ -256,7 +256,7 @@ The notation docs are prose, not a formal spec, so several points are underspeci
 
 12. **Stack `,` location.** A comma may appear inside `[ ]` and inside `{ }`, and (per Strudel) at the bare top level (`a, b, c`). The grammar routes `,` through `stack`, which sits inside `sequence`, so it is admitted in all three positions uniformly. The **semantic** difference — comma-in-`[]` = same period / different rates (polyrhythm) vs comma-in-`{}` = same step rate / different lengths (polymeter) — is determined by the enclosing bracket kind, not by the comma syntax.
 
-13. **Polymeter default steps (`{...}` with no `%n`) — lowering decision, with a recommended default.** Documented inconsistently: Tidal says "length of the first/left layer"; Strudel's `polymeter()` constructor prose implies "LCM of layer lengths." This is a **lowering/semantic** decision, not a parse decision — the grammar makes `%n` optional and records its absence; the default is resolved downstream. Because minicycle targets the Strudel dialect but the surface mini-notation behaviour Strudel documents for bare `{...}` is **"steps-per-cycle = length of the first/left layer"** (`NOTATION-SPEC.md` §9 body), **that is the recommended default**, with the constructor's LCM behaviour reserved for the explicit `polymeter()` API path. An implementer may choose otherwise but must pick one and document it; this note gives the single answer the prior draft left fully open.
+13. **Polymeter default steps (`{...}` with no `%n`) — lowering decision, with a recommended default.** Documented inconsistently: Tidal says "length of the first/left layer"; Strudel's `polymeter()` constructor prose implies "LCM of layer lengths." This is a **lowering/semantic** decision, not a parse decision — the grammar makes `%n` optional and records its absence; the default is resolved downstream. Because patternloom targets the Strudel dialect but the surface mini-notation behaviour Strudel documents for bare `{...}` is **"steps-per-cycle = length of the first/left layer"** (`NOTATION-SPEC.md` §9 body), **that is the recommended default**, with the constructor's LCM behaviour reserved for the explicit `polymeter()` API path. An implementer may choose otherwise but must pick one and document it; this note gives the single answer the prior draft left fully open.
 
 14. **Atom interpretation is deferred.** `atom` emits a neutral token (`WORD`, `NUMBER`, or `sample_index`). Whether a bare `c` is the note C or a sample named `c`, and whether `3` is a pitch/index/raw value, is **not** decided by this grammar — it is the job of the wrapping function (`s()`, `note()`, `n()`). The parser should preserve enough information (raw text, and the name/index split for `sample_index`) for the caller to interpret. `n()` itself is overloaded (scale-degree index with `.scale()` vs sample-variant index with `s()`/`.bank()`); that disambiguation is by surrounding-chain context, not by the mini-notation token (`INTERFACE.md` §6.2).
 

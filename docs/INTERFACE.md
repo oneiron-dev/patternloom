@@ -1,4 +1,4 @@
-# minicycle — Library Interface (proposed API)
+# patternloom — Library Interface (proposed API)
 
 This document specifies the **public API an implementer builds to**. It is the
 contract between the parser (`parse`) and any consumer (a scheduler, a sound
@@ -32,8 +32,8 @@ contract that sits on top of both.
 > numeric strings are coerced, how colliding control maps merge), it is flagged
 > inline as **"resolving a NOTATION-SPEC-open point"** so the two documents are
 > not read as contradicting each other: the notation spec records *what the docs
-> say*, this spec records *what minicycle does*. Target dialect for every such
-> call is the **Strudel** JS dialect (the one minicycle most resembles).
+> say*, this spec records *what patternloom does*. Target dialect for every such
+> call is the **Strudel** JS dialect (the one patternloom most resembles).
 
 ---
 
@@ -53,7 +53,7 @@ durations, you add/remove steps and the slot sizes recompute.
 
 The cycle is **unitless** as far as this library is concerned. One cycle maps to
 wall-clock time only via a tempo (CPS — cycles per second) that a *scheduler*
-owns, outside this library. minicycle deals purely in cycles.
+owns, outside this library. patternloom deals purely in cycles.
 
 ### 1.2 Time is exact: rationals, never floats
 
@@ -349,7 +349,7 @@ All spans are **half-open**: `[begin, end)`. A point `t` is inside `[b, e)` iff
 
 > **Resolving a NOTATION-SPEC-open point — interval inclusivity.** The upstream
 > docs only *imply* half-open intervals (adjacent example spans don't overlap)
-> and never state it; the notation spec flags this as open. minicycle binds it
+> and never state it; the notation spec flags this as open. patternloom binds it
 > here: **`[begin, end)`, everywhere.** All comparisons are exact `Fraction`
 > comparisons (`§1.2`).
 
@@ -453,7 +453,7 @@ signal into `n` discrete haps per cycle (giving each a `whole`), and `range`
 Randomness is **pseudo-random and deterministic with respect to cycle position**:
 the same pattern queried at the same cycle position yields the same values, so
 renders are reproducible. There is no documented user-facing seed/reseed API in
-the source notation, so minicycle does not expose one beyond what `rand`/`irand`
+the source notation, so patternloom does not expose one beyond what `rand`/`irand`
 provide; any global seed is an implementation choice, not part of this contract.
 
 ---
@@ -498,7 +498,7 @@ neutral tokens.
 
 > **Resolving a NOTATION-SPEC-open point — boolean token set.** The upstream
 > docs show only `x`/`~` and `1`/`0` in examples and never enumerate a boolean
-> lexical category. minicycle binds the table above (the `x`/`1` ⇒ true,
+> lexical category. patternloom binds the table above (the `x`/`1` ⇒ true,
 > `~`/`0` ⇒ false set, plus `t`/`true`/`f`/`false` for readability) as the
 > recognized boolean surface.
 
@@ -630,7 +630,7 @@ surrounding context, exactly as the source docs specify.
 > **Resolving a NOTATION-SPEC-open point — `n()` overload precedence.** The
 > docs disambiguate `n()` "only by surrounding context" and never state what
 > happens when *both* `.scale(...)` and `.s(...)`/`.bank(...)` are present on the
-> same chain. minicycle binds it: **`.scale(...)` wins** — once a scale is
+> same chain. patternloom binds it: **`.scale(...)` wins** — once a scale is
 > attached, `n()` values are scale-degree indices, and a co-present `s()`/`bank()`
 > selects the *source/synth* while the scale supplies the pitch. (Sample-variant
 > indexing applies only when no scale is in the chain.)
@@ -702,7 +702,7 @@ compute the onset/rest boolean array, rather than re-deriving Bjorklund:
 
 > https://www.npmjs.com/package/euclidean-rhythms
 
-That package returns the `E(k, n)` boolean pattern; minicycle then maps each
+That package returns the `E(k, n)` boolean pattern; patternloom then maps each
 `true` to an onset carrying the value to the left of the parentheses, and applies
 the half-open subdivision of `§4` to place the onsets in cycle-fractional time.
 `k`, `n`, and `rotation` are all patternable (`§3.1`), so a Euclidean rhythm can
@@ -714,10 +714,10 @@ the algorithm itself is public mathematics, not a Strudel/Tidal implementation.)
 > describe the sign differently (Tidal: "move left by o"; Strudel: only
 > "starting position"), and the upstream box example is **authoritative for Tidal
 > only** — Strudel's sign is *not verified* against it in the docs. The notation
-> spec correctly leaves this open. minicycle, targeting the Strudel dialect, binds
+> spec correctly leaves this open. patternloom, targeting the Strudel dialect, binds
 > a concrete convention so renders are reproducible: a **positive offset rotates
 > the pattern earlier (left)**, matching the Tidal box example
-> `(3,8) = x~~x~~x~` → `(3,8,2) = ~x~~x~x~`. This is minicycle's *chosen* binding,
+> `(3,8) = x~~x~~x~` → `(3,8,2) = ~x~~x~x~`. This is patternloom's *chosen* binding,
 > not a claim that both dialects agree — an implementer wanting bit-exact Strudel
 > parity should A/B this single sign against a reference render and may flip it in
 > one place if Strudel diverges. `euclidLegato` is identical but holds each pulse
@@ -769,13 +769,13 @@ applicative-combination rules the upstream model calls `appLeft`/`appRight`/
 > **Resolving a NOTATION-SPEC-open point — collision precedence.** The notation
 > docs **do not formalize** cross-pattern key-collision precedence or which side
 > wins structure (the notation spec defers this to "alignment rules the docs do
-> not formalize"). minicycle binds a concrete default for the chained-method
+> not formalize"). patternloom binds a concrete default for the chained-method
 > surface (`.gain(...)`, `.pan(...)`, etc.): **the receiver (left) pattern
 > supplies the onset/`whole` structure** (`appLeft`), and the argument is sampled
 > at each of the receiver's onsets; on a key collision the **later call wins**
 > (rule 2). Explicit `appRight`/`appBoth` variants MAY be exposed for callers who
 > need the argument's structure to drive instead, but the chained default is
-> left-structural. This is minicycle's chosen alignment, made explicit precisely
+> left-structural. This is patternloom's chosen alignment, made explicit precisely
 > because the source docs leave it unstated.
 
 A control pattern is queried exactly like any other pattern (`§4`); a renderer
@@ -807,7 +807,7 @@ reads each onset hap's `value` map to know what to play and how.
   as **open** in `NOTATION-SPEC.md` and **bound to one decision here** (each
   flagged "resolving a NOTATION-SPEC-open point"), so the two documents never
   contradict: the notation spec says what the docs say, this spec says what
-  minicycle does.
+  patternloom does.
 - The library renders no sound; it answers exactly one question, exactly:
   *which events occur in this window, and in what order?*
 ```
