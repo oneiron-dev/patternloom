@@ -2,10 +2,11 @@
 
 A clean-room, MIT-licensed parser for a Tidal/Strudel-style music **mini-notation**.
 
-> **Status: spec-only — parser not yet implemented.**
-> This repository currently contains only the notation, grammar, and interface
-> specification (see [`docs/`](docs/)). The parser is designed *from* this spec
-> as a separate step.
+> **Status: spec + design complete — parser not yet implemented.**
+> The notation/grammar/interface spec, the implementation design
+> ([`docs/DESIGN.md`](docs/DESIGN.md)), and the test fixtures
+> ([`tests/fixtures/`](tests/fixtures/)) are in place. Implementation is the next
+> step: build to `docs/INTERFACE.md` + `docs/DESIGN.md`, TDD against the fixtures.
 
 ## What this is
 
@@ -34,6 +35,9 @@ package.
 - [`docs/NOTATION-SPEC.md`](docs/NOTATION-SPEC.md) — the full surface notation: syntax, meaning, examples.
 - [`docs/GRAMMAR.md`](docs/GRAMMAR.md) — EBNF/PEG grammar for the mini-notation string (the parser target).
 - [`docs/INTERFACE.md`](docs/INTERFACE.md) — proposed library API (types, `parse`, combinators, query/render contract).
+- [`docs/DESIGN.md`](docs/DESIGN.md) — implementation design (parser strategy, time model, AST, lowering, locked decisions), authored by ChatGPT Pro **from the clean-room spec above** — not from Strudel/Tidal source.
+- [`tests/fixtures/golden-tests.json`](tests/fixtures/golden-tests.json) — 15 golden tests (notation → expected Haps over cycles).
+- [`tests/fixtures/ambiguity-fixtures.json`](tests/fixtures/ambiguity-fixtures.json) — 10 fixtures pinning the resolved notation ambiguities.
 - [`docs/SOURCES.md`](docs/SOURCES.md) — provenance: every source URL and what was taken from it.
 
 ## License

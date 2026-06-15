@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "query": ["0", "1"],
+  "notes": "Each item locks one of the 10 design-critical ambiguity decisions. Some are golden hap cases; others are parse-error or property assertions because the ambiguity is not a plain notation-to-haps case.",
+  "cases": [
+    {
+      "id": "amb01-euclid-rotation-positive-left",
+      "ambiguity": 1,
+      "input": "bd(3,8,2)",
+      "decision": "Positive rotation rotates the boolean onset vector left/earlier.",
+      "expectedHaps": [
+        {"value": "bd", "whole": ["1/8", "1/4"], "part": ["1/8", "1/4"]},
+        {"value": "bd", "whole": ["1/2", "5/8"], "part": ["1/2", "5/8"]},
+        {"value": "bd", "whole": ["3/4", "7/8"], "part": ["3/4", "7/8"]}
+      ]
+    },
+    {
+      "id": "amb02-polymeter-bare-first-layer-length",
+      "ambiguity": 2,
+      "input": "{a b, c d e}",
+      "decision": "Bare polymeter infers steps-per-cycle from the first/left layer length: 2 here, not LCM 6.",
+      "expectedHaps": [
+        {"value": "a", "whole": ["0", "1/2"], "part": ["0", "1/2"]},
+        {"value": "c", "whole": ["0", "1/2"], "part": ["0", "1/2"]},
+        {"value": "b", "whole": ["1/2", "1"], "part": ["1/2", "1"]},
+        {"value": "d", "whole": ["1/2", "1"], "part": ["1/2", "1"]}
+      ]
+    },
+    {
+      "id": "amb03-continuous-signal-midpoint-sampling",
+      "ambiguity": 3,
+      "expression": "saw.segment(4)",
+      "decision": "Continuous values are sampled at each target slice midpoint.",
+      "expectedHaps": [
+        {"value": "1/8", "whole": ["0", "1/4"], "part": ["0", "1/4"]},
+        {"value": "3/8", "whole": ["1/4", "1/2"], "part": ["1/4", "1/2"]},
+        {"value": "5/8", "whole": ["1/2", "3/4"], "part": ["1/2", "3/4"]},
+        {"value": "7/8", "whole": ["3/4", "1"], "part": ["3/4", "1"]}
+      ]
+    },
+    {
+      "id": "amb04-bare-bang-after-group-repeats-whole-group",
+      "ambiguity": 4,
+      "input": "[a b] !",
+      "decision": "A bare ! after a group repeats the whole group step, not the last inner token.",
+      "expectedHaps": [
+        {"value": "a", "whole": ["0", "1/4"], "part": ["0", "1/4"]},
+        {"value": "b", "whole": ["1/4", "1/2"], "part": ["1/4", "1/2"]},
+        {"value": "a", "whole": ["1/2", "3/4"], "part": ["1/2", "3/4"]},
+        {"value": "b", "whole": ["3/4", "1"], "part": ["3/4", "1"]}
+      ]
+    },
+    {
+      "id": "amb05-leading-specials-are-errors",
+      "ambiguity": 5,
+      "inputs": ["_", "!"],
+      "decision": "A leading _ or bare ! with no previous step is a parse/lint error, not a rest.",
+      "expectedErrors": [
+        {"input": "_", "code": "E_LEADING_ELONGATION", "position": 0, "expected": ["term before _"]},
+        {"input": "!", "code": "E_LEADING_REPLICATE", "position": 0, "expected": ["term before !"]}
+      ]
+    },
+    {
+      "id": "amb06-dash-rest-vs-negative-number",
+      "ambiguity": 6,
+      "input": "- -2",
+      "decision": "A dash is a rest only when not immediately followed by a digit; -2 is a numeric atom.",
+      "expectedHaps": [
+        {"value": -2, "whole": ["1/2", "1"], "part": ["1/2", "1"]}
+      ]
+    },
+    {
+      "id": "amb07-pipe-choice-nested-is-per-cycle",
+      "ambiguity": 7,
+      "input": "[a | b]*2",
+      "decision": "The | node rolls once per absolute cycle even when nested inside a faster subgroup; both fast repeats in cycle 0 use the same chosen branch.",
+      "assertions": [
+        {"type": "hapCount", "value": 2},
+        {"type": "allValuesEqualWithinCycle", "cycle": 0},
+        {"type": "stableAcrossRepeatedQueries"},
+        {"type": "granularityFree", "fullQuery": ["0", "1"], "splitQueries": [["0", "1/2"], ["1/2", "1"]]}
+      ]
+    },
+    {
+      "id": "amb08-n-overload-scale-wins",
+      "ambiguity": 8,
+      "expression": "n(\"0\").scale(\"C:major\").s(\"piano\")",
+      "decision": "When n() has both scale and sound/sample context, .scale() wins: n is a scale-degree index, while s selects the source.",
+      "expectedHaps": [
+        {"value": {"note": 48, "s": "piano"}, "whole": ["0", "1"], "part": ["0", "1"]}
+      ]
+    },
+    {
+      "id": "amb09-weight-must-be-positive-integer",
+      "ambiguity": 9,
+      "inputs": ["a@1.5", "a@-1", "a@0"],
+      "decision": "@ accepts positive unsigned integers only. Fractional, negative, and zero weights are lint errors.",
+      "expectedErrors": [
+        {"input": "a@1.5", "code": "E_WEIGHT_INTEGER", "position": 2, "expected": ["positive integer weight"]},
+        {"input": "a@-1", "code": "E_WEIGHT_INTEGER", "position": 2, "expected": ["positive integer weight"]},
+        {"input": "a@0", "code": "E_WEIGHT_POSITIVE", "position": 2, "expected": ["integer >= 1"]}
+      ]
+    },
+    {
+      "id": "amb10-randomness-deterministic-and-granularity-free",
+      "ambiguity": 10,
+      "input": "a?0.5 b?0.5",
+      "decision": "Randomness is deterministic from a fixed minicycle-v1 stream keyed by node id and event whole span; no user-facing seed is exposed.",
+      "assertions": [
+        {"type": "stableAcrossRepeatedQueries"},
+        {"type": "granularityFree", "fullQuery": ["0", "1"], "splitQueries": [["0", "1/2"], ["1/2", "1"]]},
+        {"type": "independentNodeStreams", "description": "Changing the first ? node must not change the second node's random decision key."}
+      ]
+    }
+  ]
+}
