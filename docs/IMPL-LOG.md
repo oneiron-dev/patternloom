@@ -9,6 +9,17 @@ The parser and runtime follow the supplied design and fixtures. Implementation a
 * **4 · Runtime** — Callable patterns share fluent methods with free functions. Verified transforms, structure, controls, signals and probabilistic layering with independent split-window probes. Mixed stacks sample continuous voices at the requested point, and coincident voices retain their random stream after clipping. Palindrome reverses even cycles and echoWith numbers copies from one per DESIGN. Fractional scale degrees round down.
 * **5 · Public API** — Exported the parser, structured diagnostics, signals, primitive types and combinators. API verification covered 12,000 generated inputs. Runtime-only checks (e.g. changing Euclidean arguments) may still raise MiniParseError on a future query.
 * **6 · Acceptance** — The original 15 golden and 10 ambiguity cases pass unchanged. Full integration reached 170 passing tests, including seeded syntax generation, negative cycles, exact clipping and slice invariance. The fixture decisions are listed below.
+* **7 · Packaging and documentation** — ESM imports, NodeNext declarations, mobile consumers without DOM types, strict TypeScript, Biome and a packed CLI all pass. The README includes runnable examples and a live demo. The final suite has 176 tests, including all 25 original fixtures.
+
+The requested app and audio features live in optional entry points and an
+example Studio. The parser itself remains independent of audio, the DOM and
+the host clock. A native JavaScriptCore host and touch emulation covered the
+mobile paths. Physical phones and Hermes were not tested. The same two
+cycles of River glass produced identical pitch and timing schedules in all
+four sky mixes. Separate tests covered stereo renders, optional sounds,
+master mute and the public demo.
+
+## Ambiguity fixtures
 
 | Case | Verified behavior |
 | --- | --- |

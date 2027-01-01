@@ -1,4 +1,4 @@
-# patternloom — Library Interface (proposed API)
+# Patternloom library interface
 
 This document specifies the **public API an implementer builds to**. It is the
 contract between the parser (`parse`) and any consumer (a scheduler, a sound
@@ -18,8 +18,8 @@ The surface notation this API parses and exposes is specified in
 accepts is in [`GRAMMAR.md`](GRAMMAR.md). This document is the *programmatic*
 contract that sits on top of both.
 
-> **Status:** spec-only. These signatures are the target the parser and runtime
-> are written *against*; no implementation exists yet.
+> **Status** · Implemented. The optional event, project and browser audio
+> adapters are documented in the [integration guide](INTEGRATION.md).
 >
 > **Division of labor with `NOTATION-SPEC.md`.** The notation spec is a faithful
 > *description* of the documented notation, and it deliberately leaves the points

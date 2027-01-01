@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="216" viewBox="0 0 1000 216" role="img" aria-labelledby="title desc">
+  <title id="title">One cycle of bd [hh hh] ~ sd</title>
+  <desc id="desc">At 120 beats per minute each beat lasts half a second. A kick lands at zero, two hats at 0.5 and 0.75 seconds, a rest covers the third beat, and a snare lands at 1.5 seconds.</desc>
+  <rect width="1000" height="216" rx="16" fill="#fffaf1"/>
+  <g stroke="#d7cfbe" stroke-width="1.5">
+    <path d="M60 61v103m220-103v103m220-103v103m220-103v103m220-103v103M60 152h880"/>
+    <path stroke-dasharray="4 4" d="M390 76v88"/>
+  </g>
+  <g font-family="ui-monospace,monospace" text-anchor="middle" font-size="24" fill="#3e3430">
+    <text x="170" y="43">bd</text><text x="390" y="43">[hh hh]</text><text x="610" y="43">~</text><text x="830" y="43">sd</text>
+  </g>
+  <g>
+    <rect x="64" y="75" width="212" height="54" rx="6" fill="#c6e6ed"/>
+    <rect x="284" y="75" width="102" height="54" rx="6" fill="#e1d8ef"/>
+    <rect x="394" y="75" width="102" height="54" rx="6" fill="#e1d8ef"/>
+    <rect x="504" y="75" width="212" height="54" rx="6" fill="none" stroke="#d7cfbe" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <rect x="724" y="75" width="212" height="54" rx="6" fill="#d3e7cc"/>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#433830" text-anchor="middle">
+    <g font-size="19" font-weight="600">
+      <text x="170" y="109">Kick</text><text x="335" y="109">Hat</text><text x="445" y="109">Hat</text><text x="610" y="109" fill="#786e63">Rest</text><text x="830" y="109">Snare</text>
+    </g>
+    <g font-size="17" fill="#63584e">
+      <text x="60" y="191">0 s</text><text x="280" y="191">0.5 s</text><text x="390" y="191">0.75 s</text>
+      <text x="500" y="191">1 s</text><text x="720" y="191">1.5 s</text><text x="940" y="191">2 s</text>
+    </g>
+  </g>
+  <g fill="#438399"><circle cx="60" cy="152" r="5"/><circle cx="280" cy="152" r="5" fill="#8672a5"/><circle cx="390" cy="152" r="5" fill="#8672a5"/><circle cx="720" cy="152" r="5" fill="#567951"/></g>
+</svg>
