@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Patternloom Studio</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Write a rhythm and hear it play. Mix nine instruments with five effects, then save your loop as a WAV or an editable pattern.">
+  <meta name="theme-color" content="#fffdf7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fffdf7'/%3E%3Cpath d='M25 13C30 34 0 25 9 11Q15 3 23 9' stroke='%233e3430' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <style>/* stylesheet */</style>
+</head>
+<body>
+  <div id="world" aria-hidden="true"></div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 50 50" width="39" height="39" aria-hidden="true" fill="currentColor">
+        <path d="M38 9C25 0 6 9 5 24 4 36 14 46 24 45 1 44-4 15 15 6 23 2 36 3 41 11L38 9Z"/>
+        <path d="M43 17C51 33 37 49 22 46 5 44 1 28 7 17 12 7 27 2 36 9 23 4 10 12 9 25 10 43 31 47 41 33 44 29 45 22 43 17Z"/>
+        <path d="M42 21C43 41 19 48 11 31 20 45 38 41 42 21Z"/>
+      </svg>
+      Patternloom
+    </div>
+    <div class="hours">
+      <span data-icon="sun"></span><input id="hour" type="range" min="0" max="3" step="1" aria-label="Sky, dawn to night"><span data-icon="moon"></span>
+      <button type="button" id="mood" title="Sky and sound" aria-haspopup="dialog"><span data-icon="wave"></span><span id="now"></span><span data-icon="down"></span></button>
+    </div>
+    <button type="button" id="help" class="round" aria-label="Open notation guide" title="Notation guide" data-icon="help"></button>
+  </header>
+  <main>
+    <div id="title">
+      <button type="button" id="prev" aria-label="Previous preset" data-icon="left"></button>
+      <h1><button type="button" id="choose" aria-label="Choose a preset" aria-haspopup="dialog"><span id="name">River glass</span></button></h1>
+      <button type="button" id="next" aria-label="Next preset" data-icon="right"></button>
+    </div>
+    <div class="paper">
+      <section class="transport" aria-label="Playback">
+        <button type="button" id="play" aria-label="Play" title="Play (Space)" data-icon="play"></button>
+        <div class="tempo">
+          <button type="button" id="slower" aria-label="Slower" data-icon="minus"></button>
+          <label><input id="bpm" aria-label="Tempo" type="number" min="40" max="220" step="1" inputmode="numeric">BPM</label>
+          <button type="button" id="faster" aria-label="Faster" data-icon="plus"></button>
+        </div>
+        <div class="cycle"><i></i><i></i><i></i><i></i><span id="cycle">Cycle 1</span></div>
+        <button type="button" id="undo" aria-label="Undo" title="Undo last change" data-icon="undo" disabled></button>
+        <button type="button" id="vary" class="line" title="Vary the rhythm"><span data-icon="dice"></span>Variation</button>
+        <button type="button" class="line filled" id="export"><span data-icon="save"></span>Export</button>
+      </section>
+      <div class="columns lane" aria-hidden="true">
+        <span>Instrument</span><span>Pattern</span><div class="beats"><span>1</span><span>2</span><span>3</span><span>4</span></div><span>Mix</span>
+      </div>
+      <section id="tracks" aria-label="Tracks"></section>
+      <section class="actions" aria-label="Track tools">
+        <button type="button" id="add"><span data-icon="plus"></span>Add track</button>
+        <button type="button" id="learn"><span data-icon="book"></span>Notation guide</button>
+      </section>
+      <section id="rack" aria-label="Effects and output">
+        <div id="effects"></div>
+        <div class="master"><button type="button" id="speaker" data-icon="speaker" aria-label="Mute output"></button><input aria-label="Master volume" id="volume" type="range" min="0" max="100"></div>
+      </section>
+    </div>
+    <div role="status" id="notice" hidden></div>
+  </main>
+  <input type="file" id="open" hidden accept=".json,application/json">
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="head"><h2 id="heading">Project</h2><button type="button" id="close" aria-label="Close" data-icon="close"></button></div>
+    <div id="content"></div>
+  </dialog>
+  <template id="guide">
+    <p>Drag the sky slider to hear the same notes at different hours. Tap the hour name for sound settings or to return to local time.</p>
+    <p>Each row loops over four beats. Edit its pattern to hear changes. Use note names like <b>f#4</b> or MIDI numbers like <b>60</b>.</p>
+    <dl>
+      <dt>c4 ~ g4 ~</dt><dd>Leave a rest with ~</dd>
+      <dt>c4 [e4 g4]</dt><dd>Fit two notes in one slot</dd>
+      <dt>[c4,e4,g4]</dt><dd>Play a chord</dd>
+      <dt>&lt;c4 a3&gt;</dt><dd>Alternate each cycle</dd>
+      <dt>g4*3 a4@2</dt><dd>Repeat a note, then hold the next</dd>
+      <dt>hh(3,8)</dt><dd>Spread three hits over eight steps</dd>
+      <dt>bd [hh? sd]</dt><dd>Give the hat a 50% chance</dd>
+    </dl>
+    <p><b>Drums</b> use bd (kick), sd (snare), hh (hat), oh (open hat), cp (clap) and rim (rimshot).</p>
+    <p>Use M to mute, S to solo and the dots for pan. Drag a dial up or down to change the effect. The space bar starts and stops playback.</p>
+  </template>
+  <script>/* application */</script>
+</body>
+</html>

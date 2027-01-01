@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "song": {
+    "name": "River glass",
+    "bpm": 86,
+    "tracks": [
+      {
+        "voice": "Harp",
+        "pattern": "f#4 [a4 d5] ~ [<e5 b4> a4]",
+        "muted": false,
+        "solo": false,
+        "gain": 0.84,
+        "pan": 0.58
+      },
+      {
+        "voice": "Pad",
+        "pattern": "<[d4,f#4,a4] [b3,d4,f#4]>",
+        "muted": false,
+        "solo": false,
+        "gain": 0.42,
+        "pan": 0.38
+      },
+      {
+        "voice": "Bass",
+        "pattern": "<d2 b1 g1 a1>@2 ~ a2",
+        "muted": false,
+        "solo": false,
+        "gain": 0.68,
+        "pan": 0.5
+      },
+      {
+        "voice": "Drums",
+        "pattern": "bd [~ hh] rim [~ hh?]",
+        "muted": false,
+        "solo": false,
+        "gain": 0.52,
+        "pan": 0.5
+      }
+    ],
+    "fx": {
+      "tone": 0.85,
+      "drive": 0.08,
+      "chorus": 0.22,
+      "delay": 0.31,
+      "reverb": 0.38,
+      "volume": 0.78
+    }
+  }
+}
