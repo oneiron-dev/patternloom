@@ -35,13 +35,21 @@ Pick a painting to open Studio at that hour. While it plays, drag the sky slider
 from dawn to night. Listen for the echo on the harp at dusk. The notes, tempo
 and instruments stay the same.
 
-| [Dawn](https://oneiron-dev.github.io/patternloom/#dawn) | [Noon](https://oneiron-dev.github.io/patternloom/#noon) | [Dusk](https://oneiron-dev.github.io/patternloom/#dusk) | [Night](https://oneiron-dev.github.io/patternloom/#night) |
-| :---: | :---: | :---: | :---: |
-| [![Pink mist over the river](examples/studio/assets/river-dawn.webp)](https://oneiron-dev.github.io/patternloom/#dawn) | [![Swallows in a clear blue sky](examples/studio/assets/river-noon.webp)](https://oneiron-dev.github.io/patternloom/#noon) | [![The bridge in sunset light](examples/studio/assets/river-dusk.webp)](https://oneiron-dev.github.io/patternloom/#dusk) | [![Moonlight on the water](examples/studio/assets/river-night.webp)](https://oneiron-dev.github.io/patternloom/#night) |
-| Airy chorus | Bright and dry | Warm echoes | Soft reverb |
-| Birdsong | Running water | Crickets | Wind chimes |
+<p align="center">
+  <a href="https://oneiron-dev.github.io/patternloom/#dawn"><img width="24%" src="examples/studio/assets/river-dawn.webp" alt="Dawn, pink mist over the river"></a>
+  <a href="https://oneiron-dev.github.io/patternloom/#noon"><img width="24%" src="examples/studio/assets/river-noon.webp" alt="Noon, swallows in a clear blue sky"></a>
+  <a href="https://oneiron-dev.github.io/patternloom/#dusk"><img width="24%" src="examples/studio/assets/river-dusk.webp" alt="Dusk, the bridge in sunset light"></a>
+  <a href="https://oneiron-dev.github.io/patternloom/#night"><img width="24%" src="examples/studio/assets/river-night.webp" alt="Night, moonlight on the water"></a>
+</p>
 
-Tap the hour name to add the optional ambient sounds, unlink the mix from
+At [dawn](https://oneiron-dev.github.io/patternloom/#dawn), a gentle chorus
+widens the harp. By [noon](https://oneiron-dev.github.io/patternloom/#noon)
+you can pick out the pluck of each string. [Dusk](https://oneiron-dev.github.io/patternloom/#dusk)
+brings warmer echoes. At [night](https://oneiron-dev.github.io/patternloom/#night),
+the high notes soften and the reverb lingers.
+
+Tap the hour name to add birdsong, running water, crickets or wind chimes
+as the day passes. The same menu lets you unlink the mix from
 the sky, or choose **Follow local time**. Studio starts on your local clock
 unless your device requests dark mode, which opens Night.
 
@@ -140,8 +148,8 @@ bun run lint
 bun run smoke
 ```
 
-All 25 reference fixtures pass. The smoke check builds and installs a local tarball, exercises the CLI and
-checks consumers with and without browser types. See the
+All 25 reference fixtures pass. The smoke check builds and installs a local
+tarball, exercises the CLI and checks consumers with and without browser types. See the
 [grammar](docs/GRAMMAR.md), [design](docs/DESIGN.md) and
 [implementation log](docs/IMPL-LOG.md) for the test decisions.
 
