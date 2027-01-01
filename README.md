@@ -108,7 +108,10 @@ Call `advanceTo` with elapsed seconds. The first update triggers a jump.
 One second later, a single landing event can play a splash and tap the
 player’s phone.
 
-![A frog leaps between two lily pads. The host can map jump at zero to a pluck and land at one second to a splash and a haptic tap.](docs/media/pond.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/pond.webp">
+  <img src="docs/media/pond.svg" width="100%" alt="A frog jumps at zero with a pluck and lands one second later with a splash and a haptic tap.">
+</picture>
 
 ```ts
 import { createTransport } from "patternloom/events";
