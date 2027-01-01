@@ -1,4 +1,4 @@
-import { Frac, type Fraction } from "../fraction";
+import { Frac, type Fraction } from "../fraction.js";
 import type {
   AstChoice,
   AstDotGroup,
@@ -11,14 +11,14 @@ import type {
   AstStack,
   AstStepList,
   MiniValue,
-} from "../parser/ast";
-import { fail } from "../parser/errors";
-import { MAX_STEPS, normalizeStepList } from "../parser/normalize";
-import { rand01 } from "../random";
-import { cycles, duration, type Hap, midpoint, sect, slice, span, type TimeSpan } from "../span";
-import type { Pattern } from "../types";
-import type { Argument, Context, Render } from "./lower";
-import { postfix } from "./lower-postfix";
+} from "../parser/ast.js";
+import { fail } from "../parser/errors.js";
+import { MAX_STEPS, normalizeStepList } from "../parser/normalize.js";
+import { rand01 } from "../random.js";
+import { cycles, duration, type Hap, midpoint, sect, slice, span, type TimeSpan } from "../span.js";
+import type { Pattern } from "../types.js";
+import type { Argument, Context, Render } from "./lower.js";
+import { postfix } from "./lower-postfix.js";
 
 const silence: Render = () => [];
 

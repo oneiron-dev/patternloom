@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Patternloom project v1",
+  "description": "The editable format written by stringifyProject. Use parseProject to check the notation, pitches, drum codes and first cycle. Check later cycles with score before playback.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "song"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "song": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "bpm", "tracks", "fx"],
+      "properties": {
+        "name": { "type": "string", "pattern": "\\S" },
+        "bpm": { "type": "number", "minimum": 40, "maximum": 220 },
+        "tracks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/track" }
+        },
+        "fx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tone", "drive", "chorus", "delay", "reverb", "volume"],
+          "properties": {
+            "tone": { "$ref": "#/$defs/level" },
+            "drive": { "$ref": "#/$defs/level" },
+            "chorus": { "$ref": "#/$defs/level" },
+            "delay": { "$ref": "#/$defs/level" },
+            "reverb": { "$ref": "#/$defs/level" },
+            "volume": { "$ref": "#/$defs/level" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "level": { "type": "number", "minimum": 0, "maximum": 1 },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["voice", "pattern", "gain", "pan", "muted", "solo"],
+      "properties": {
+        "voice": {
+          "type": "string",
+          "enum": ["Keys", "Bells", "Harp", "Glass", "Pad", "Bass", "Reed", "Pulse", "Drums"]
+        },
+        "pattern": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Four beats per cycle. Use notes like f#4 or MIDI pitches 0–127. Drums use bd, sd, hh, oh, cp or rim. Use ~ for a rest. Limit each track to 64 hits per cycle and each hit to four cycles. parseProject counts up to 512 UTF-16 code units."
+        },
+        "gain": { "$ref": "#/$defs/level" },
+        "pan": { "$ref": "#/$defs/level", "description": "0 is left, 0.5 is center and 1 is right." },
+        "muted": { "type": "boolean" },
+        "solo": { "type": "boolean" }
+      }
+    }
+  }
+}

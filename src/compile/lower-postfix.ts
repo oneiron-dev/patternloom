@@ -1,10 +1,10 @@
-import { bjorklund } from "../euclid";
-import { Frac } from "../fraction";
-import type { AstEuArg, AstFactor, AstPostfix } from "../parser/ast";
-import { fail } from "../parser/errors";
-import { rand01 } from "../random";
-import { slice } from "../span";
-import { type Argument, type Context, type Render, speed } from "./lower";
+import { bjorklund } from "../euclid.js";
+import { Frac } from "../fraction.js";
+import type { AstEuArg, AstFactor, AstPostfix } from "../parser/ast.js";
+import { fail } from "../parser/errors.js";
+import { rand01 } from "../random.js";
+import { slice } from "../span.js";
+import { type Argument, type Context, type Render, speed } from "./lower.js";
 
 type CompileArgument = (node: AstFactor | AstEuArg) => Argument;
 

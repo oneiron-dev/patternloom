@@ -1,7 +1,8 @@
-import { fail } from "../parser/errors";
-import { pattern, sampleValue, wrap } from "../pattern/core";
-import { midpoint } from "../span";
-import type { ControlMap, ControlPattern, PatternOf, Source } from "../types";
+import { fail } from "../parser/errors.js";
+import { pattern, sampleValue, wrap } from "../pattern/core.js";
+import { inheritRandomDepth } from "../pattern/order.js";
+import { midpoint } from "../span.js";
+import type { ControlMap, ControlPattern, PatternOf, Source } from "../types.js";
 
 function isSample(value: unknown): value is { name: string; index: number } {
   return (
@@ -37,7 +38,7 @@ export function alignValues<A, B, C>(
   combine: (left: A, right: B) => C,
 ): PatternOf<C> {
   const left = wrap(receiver);
-  return pattern(
+  const mapped = pattern(
     (q) =>
       left(q).flatMap((h) => {
         const at = h.whole?.begin ?? midpoint(h.part);
@@ -45,6 +46,7 @@ export function alignValues<A, B, C>(
       }),
     left.nature,
   );
+  return inheritRandomDepth(left, mapped);
 }
 
 export function align<T>(

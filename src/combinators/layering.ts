@@ -1,13 +1,13 @@
-import { numberAt, numbers, numeric } from "../compile/coerce";
-import { alignValues, isControlMap } from "../control/merge";
-import { Frac, type Fraction } from "../fraction";
-import { fail } from "../parser/errors";
-import { byCycle, checkSize, remap } from "../pattern/affine";
-import { pattern, sampleValue, wrap } from "../pattern/core";
-import { withLayer } from "../pattern/order";
-import { registerSampler, samplerFor } from "../pattern/sampling";
-import { type Hap, span, type TimeSpan } from "../span";
-import type { ControlMap, PatFn, Patternable, PatternOf, Source } from "../types";
+import { numberAt, numbers, numeric } from "../compile/coerce.js";
+import { alignValues, isControlMap } from "../control/merge.js";
+import { Frac, type Fraction } from "../fraction.js";
+import { fail } from "../parser/errors.js";
+import { byCycle, checkSize, remap } from "../pattern/affine.js";
+import { pattern, sampleValue, wrap } from "../pattern/core.js";
+import { withLayer } from "../pattern/order.js";
+import { registerSampler, samplerFor } from "../pattern/sampling.js";
+import { type Hap, span, type TimeSpan } from "../span.js";
+import type { ControlMap, PatFn, Patternable, PatternOf, Source } from "../types.js";
 
 function combine<T>(patterns: PatternOf<T>[]): PatternOf<T> {
   const continuous = patterns.length > 0 && patterns.every((p) => p.nature === "continuous");

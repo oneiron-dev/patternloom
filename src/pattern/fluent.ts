@@ -1,11 +1,11 @@
-import type { ControlPattern, PatFn, Pattern, Patternable, PatternOf, Source } from "../types";
-import * as time from "../combinators/time";
-import * as rhythm from "../combinators/structure";
-import * as condition from "../combinators/conditional";
-import * as mix from "../combinators/layering";
-import * as random from "../combinators/random";
-import * as value from "../combinators/value";
-import * as control from "../control/builders";
+import type { ControlPattern, PatFn, Pattern, Patternable, PatternOf, Source } from "../types.js";
+import * as time from "../combinators/time.js";
+import * as rhythm from "../combinators/structure.js";
+import * as condition from "../combinators/conditional.js";
+import * as mix from "../combinators/layering.js";
+import * as random from "../combinators/random.js";
+import * as value from "../combinators/value.js";
+import * as control from "../control/builders.js";
 
 type Param = Patternable<number>;
 

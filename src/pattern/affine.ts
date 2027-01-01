@@ -1,10 +1,10 @@
-import { Frac, type Fraction } from "../fraction";
-import { fail } from "../parser/errors";
-import { MAX_STEPS } from "../parser/normalize";
-import { cycles, duration, type Hap, midpoint, sect, span, type TimeSpan } from "../span";
-import type { PatternOf, Source } from "../types";
-import { pattern, query, wrap } from "./core";
-import { inheritOrder } from "./order";
+import { Frac, type Fraction } from "../fraction.js";
+import { fail } from "../parser/errors.js";
+import { MAX_STEPS } from "../parser/normalize.js";
+import { cycles, duration, type Hap, midpoint, sect, span, type TimeSpan } from "../span.js";
+import type { PatternOf, Source } from "../types.js";
+import { pattern, query, wrap } from "./core.js";
+import { inheritOrder } from "./order.js";
 
 export function checkSize(size: number | Fraction) {
   if (typeof size === "number" ? size > MAX_STEPS : size.gt(Frac(MAX_STEPS))) {

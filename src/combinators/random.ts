@@ -1,16 +1,12 @@
-import { numberAt, numbers, toPattern } from "../compile/coerce";
-import type { Fraction } from "../fraction";
-import { fail } from "../parser/errors";
-import { byCycle } from "../pattern/affine";
-import { pattern, wrap } from "../pattern/core";
-import { layerPath } from "../pattern/order";
-import { rand01 } from "../random";
-import { type Hap, midpoint, type TimeSpan } from "../span";
-import type { PatFn, Patternable, PatternOf, Source } from "../types";
-
-// Programmatic chains have no AST node ids. Use depth so sibling calls on a
-// source share a stream, while a second degrade on its output rolls afresh.
-const depths = new WeakMap<object, number>();
+import { numberAt, numbers, toPattern } from "../compile/coerce.js";
+import type { Fraction } from "../fraction.js";
+import { fail } from "../parser/errors.js";
+import { byCycle } from "../pattern/affine.js";
+import { pattern, wrap } from "../pattern/core.js";
+import { layerPath, randomDepth } from "../pattern/order.js";
+import { rand01 } from "../random.js";
+import { type Hap, midpoint, type TimeSpan } from "../span.js";
+import type { PatFn, Patternable, PatternOf, Source } from "../types.js";
 
 function probability(amount: Patternable<number>) {
   function validate(n: number) {
@@ -55,13 +51,13 @@ function eventRoll(op: "degrade" | "sometimes", amount: Patternable<number>, id:
 
 function selectEvents<T>(amount: Patternable<number>, source: Source<T>, selected: boolean) {
   const p = wrap(source);
-  const id = (depths.get(source) ?? 0) + 1;
+  const id = (randomDepth.get(source) ?? 0) + 1;
   const roll = eventRoll("degrade", amount, id);
   const result = pattern<T>((q) => {
     const hit = roll();
     return p(q).filter((h) => hit(h) === selected);
   }, p.nature);
-  depths.set(result, id);
+  randomDepth.set(result, id);
   return result;
 }
 
@@ -89,12 +85,12 @@ export function sometimesBy<T>(
   const p = wrap(source);
   if (amount === 0) return p;
   if (amount === 1) return fn(p);
-  const id = (depths.get(source) ?? 0) + 1;
+  const id = (randomDepth.get(source) ?? 0) + 1;
   const roll = eventRoll("sometimes", amount, id);
   // Split before transforming. A reversal or delay can ask the selected
   // subpattern for events outside the output window.
   const selected = pattern<T>((q) => p(q).filter(roll()), p.nature);
-  depths.set(selected, id);
+  randomDepth.set(selected, id);
   const change = fn(selected);
   const result = pattern<T>((q) => {
     // Put transformed voices back in their original slots for stable ties.
@@ -117,7 +113,7 @@ export function sometimesBy<T>(
     }
     return out.filter((h) => h !== undefined);
   }, p.nature);
-  depths.set(result, id);
+  randomDepth.set(result, id);
   return result;
 }
 
@@ -143,12 +139,12 @@ export function someCyclesBy<T>(
   const transformed = fn(p);
   if (amount === 1) return transformed;
   const chance = probability(amount);
-  const id = (depths.get(source) ?? 0) + 1;
+  const id = (randomDepth.get(source) ?? 0) + 1;
   const result = byCycle(p.nature === "discrete" ? p : transformed, (q, cycle) => {
     const hit = rand01("someCycles", id, cycle.begin.n) < chance(midpoint(cycle));
     return (hit ? transformed : p)(q);
   });
-  depths.set(result, id);
+  randomDepth.set(result, id);
   return result;
 }
 

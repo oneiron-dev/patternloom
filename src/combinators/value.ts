@@ -1,8 +1,8 @@
-import { numberAt, numbers, numeric } from "../compile/coerce";
-import { fail } from "../parser/errors";
-import { mapValues } from "../pattern/core";
-import { midpoint } from "../span";
-import type { Patternable, PatternOf, Source } from "../types";
+import { numberAt, numbers, numeric } from "../compile/coerce.js";
+import { fail } from "../parser/errors.js";
+import { mapValues } from "../pattern/core.js";
+import { midpoint } from "../span.js";
+import type { Patternable, PatternOf, Source } from "../types.js";
 
 type Operand = Patternable<number>;
 

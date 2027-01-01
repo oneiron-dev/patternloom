@@ -1,5 +1,5 @@
-import type { Fraction } from "./fraction";
-import type { TimeSpan } from "./span";
+import type { Fraction } from "./fraction.js";
+import type { TimeSpan } from "./span.js";
 
 type KeyPart = string | number | bigint | Fraction | TimeSpan;
 

@@ -1,5 +1,5 @@
-import { fail } from "./parser/errors";
-import { MAX_STEPS } from "./parser/normalize";
+import { fail } from "./parser/errors.js";
+import { MAX_STEPS } from "./parser/normalize.js";
 
 /** Distribute k pulses over n steps, then rotate left by the signed offset. */
 export function bjorklund(k: number, n: number, rotation = 0): boolean[] {

@@ -1,4 +1,4 @@
-import type { Token } from "./tokens";
+import type { Token } from "./tokens.js";
 
 const symbols = "[]<>{}(),|*/!@?_%:~.-";
 const digit = /[0-9]/;

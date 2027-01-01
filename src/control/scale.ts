@@ -1,9 +1,9 @@
-import { numeric, toPattern } from "../compile/coerce";
-import { fail } from "../parser/errors";
-import { mapValues } from "../pattern/core";
-import type { ControlPattern, Patternable, Source } from "../types";
-import { align } from "./merge";
-import { midi } from "./note";
+import { numeric, toPattern } from "../compile/coerce.js";
+import { fail } from "../parser/errors.js";
+import { mapValues } from "../pattern/core.js";
+import type { ControlPattern, Patternable, Source } from "../types.js";
+import { align } from "./merge.js";
+import { midi } from "./note.js";
 
 const intervals: Record<string, number[]> = {
   major: [0, 2, 4, 5, 7, 9, 11],

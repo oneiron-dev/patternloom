@@ -1,9 +1,9 @@
-import { compile } from "./compile/compile";
-import type { MiniValue } from "./parser/ast";
-import { MiniParseError, type ParseIssue, type ParseOptions, type ParseResult } from "./parser/errors";
-import { parseAst } from "./parser/parser";
-import { pattern } from "./pattern/core";
-import type { PatternOf } from "./types";
+import { compile } from "./compile/compile.js";
+import type { MiniValue } from "./parser/ast.js";
+import { MiniParseError, type ParseIssue, type ParseOptions, type ParseResult } from "./parser/errors.js";
+import { parseAst } from "./parser/parser.js";
+import { pattern } from "./pattern/core.js";
+import type { PatternOf } from "./types.js";
 
 export function parseResult(input: string, options?: ParseOptions): ParseResult<PatternOf<MiniValue>> {
   const result = parseAst(input, options);

@@ -1,10 +1,10 @@
-import { numbers, numeric, toPattern } from "../compile/coerce";
-import { mapValues } from "../pattern/core";
-import type { ControlMap, ControlPattern, Patternable, Source } from "../types";
-import { align, asSound } from "./merge";
-import { midi, pitchInput } from "./note";
+import { numbers, numeric, toPattern } from "../compile/coerce.js";
+import { mapValues } from "../pattern/core.js";
+import type { ControlMap, ControlPattern, Patternable, Source } from "../types.js";
+import { align, asSound } from "./merge.js";
+import { midi, pitchInput } from "./note.js";
 
-export { scale } from "./scale";
+export { scale } from "./scale.js";
 
 function tag<T>(
   input: Source<T>,

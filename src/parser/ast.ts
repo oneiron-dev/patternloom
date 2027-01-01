@@ -1,4 +1,4 @@
-import type { Fraction } from "../fraction";
+import type { Fraction } from "../fraction.js";
 
 export type MiniValue = string | number | { name: string; index: number };
 

@@ -1,4 +1,15 @@
-import type { Hap, TimeSpan } from "../span";
+import type { Hap, TimeSpan } from "../span.js";
+import type { PatternOf } from "../types.js";
+
+// Programmatic chains have no AST node IDs. Sibling calls share a stream,
+// while each successive random transform gets a new one, even across maps.
+export const randomDepth = new WeakMap<object, number>();
+
+export function inheritRandomDepth<T>(source: object, mapped: PatternOf<T>): PatternOf<T> {
+  const depth = randomDepth.get(source);
+  if (depth !== undefined) randomDepth.set(mapped, depth);
+  return mapped;
+}
 
 // Structural order survives clipping even when a shorter fragment sorts first.
 // Keep metadata off public haps. A fresh span prevents aliasing if two layers

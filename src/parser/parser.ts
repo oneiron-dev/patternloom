@@ -1,4 +1,4 @@
-import { decimal, Frac, type Fraction } from "../fraction";
+import { decimal, Frac, type Fraction } from "../fraction.js";
 import type {
   AstAlternation,
   AstChoice,
@@ -13,10 +13,10 @@ import type {
   AstStepList,
   AstSubgroup,
   AstTerm,
-} from "./ast";
-import { Diagnostics, type ParseOptions, type ParseResult } from "./errors";
-import { scan } from "./scanner";
-import type { Token } from "./tokens";
+} from "./ast.js";
+import { Diagnostics, type ParseOptions, type ParseResult } from "./errors.js";
+import { scan } from "./scanner.js";
+import type { Token } from "./tokens.js";
 
 type Marker = { id: number; start: number };
 type EuRole = "pulses" | "steps" | "rotation";

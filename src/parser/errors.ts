@@ -1,4 +1,4 @@
-import type { AstRoot, SrcSpan } from "./ast";
+import type { AstRoot, SrcSpan } from "./ast.js";
 
 export type ParseIssueCode =
   | "E_UNEXPECTED_TOKEN"

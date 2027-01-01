@@ -1,9 +1,9 @@
-import { booleans, numberAt, numbers } from "../compile/coerce";
-import { bjorklund } from "../euclid";
-import { Frac, type Fraction } from "../fraction";
-import { pattern, sampleValue, wrap } from "../pattern/core";
-import { cycles, midpoint, sect, slice, span, type Hap, type TimeSpan } from "../span";
-import type { Patternable, PatternOf, Source } from "../types";
+import { booleans, numberAt, numbers } from "../compile/coerce.js";
+import { bjorklund } from "../euclid.js";
+import { Frac, type Fraction } from "../fraction.js";
+import { pattern, sampleValue, wrap } from "../pattern/core.js";
+import { cycles, midpoint, sect, slice, span, type Hap, type TimeSpan } from "../span.js";
+import type { Patternable, PatternOf, Source } from "../types.js";
 
 export function struct<T>(binary: Patternable<boolean>, source: Source<T>): PatternOf<T> {
   const gate = booleans(binary);

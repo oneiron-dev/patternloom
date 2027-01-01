@@ -1,5 +1,5 @@
-import type { Fraction } from "../fraction";
-import type { PatternOf } from "../types";
+import type { Fraction } from "../fraction.js";
+import type { PatternOf } from "../types.js";
 
 type Sampler<T> = (at: Fraction) => T[];
 

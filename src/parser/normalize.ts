@@ -1,5 +1,5 @@
-import type { AstOpChain, AstStepList } from "./ast";
-import { fail } from "./errors";
+import type { AstOpChain, AstStepList } from "./ast.js";
+import { fail } from "./errors.js";
 
 export const MAX_STEPS = 65_536;
 

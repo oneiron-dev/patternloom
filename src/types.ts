@@ -1,5 +1,5 @@
-import type { Hap, TimeSpan } from "./span";
-import type { Fluent } from "./pattern/fluent";
+import type { Hap, TimeSpan } from "./span.js";
+import type { Fluent } from "./pattern/fluent.js";
 
 export type Pattern<T> = (window: TimeSpan) => Hap<T>[];
 export type Source<T> = Pattern<T> | { query: Pattern<T> };

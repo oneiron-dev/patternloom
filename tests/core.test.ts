@@ -1,5 +1,16 @@
 import { expect, test } from "bun:test";
-import { saw, struct, Frac, pure, steady, queryArc, silence, span, type Pattern } from "../src/index";
+import {
+  saw,
+  struct,
+  Frac,
+  pure,
+  rev,
+  steady,
+  queryArc,
+  silence,
+  span,
+  type Pattern,
+} from "../src/index";
 
 test("fluent patterns are also bare query functions", () => {
   const p = pure("x");
@@ -39,4 +50,13 @@ test("sample anonymous callbacks and mapped stacks at the gate midpoint", () => 
       .struct("x x")(span(0, 1))
       .map((h) => h.value),
   ).toEqual([1.25, 1, 1.75, 1]);
+});
+
+test("reversed callback and mixed signal sampling stays within the target cycle", () => {
+  const bare: Pattern<number> = (q) => saw(q);
+  const gate = "x x x x";
+  const expected = [0.875, 0.625, 0.375, 0.125];
+  expect(queryArc(rev(bare).struct(gate), -1, 0).map((h) => h.value)).toEqual(expected);
+  const mixed = saw.stack(pure(0)).add(1).rev().struct(gate);
+  expect(queryArc(mixed, 0, 1).map((h) => h.value)).toEqual(expected.flatMap((v) => [1 + v, 1]));
 });

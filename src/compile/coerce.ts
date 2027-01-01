@@ -1,9 +1,9 @@
-import { parse } from "../api";
-import type { Fraction } from "../fraction";
-import { fail } from "../parser/errors";
-import { MAX_STEPS } from "../parser/normalize";
-import { mapValues, pure, sampleValue, wrap } from "../pattern/core";
-import type { Patternable, PatternOf, Source } from "../types";
+import { parse } from "../api.js";
+import type { Fraction } from "../fraction.js";
+import { fail } from "../parser/errors.js";
+import { MAX_STEPS } from "../parser/normalize.js";
+import { mapValues, pure, sampleValue, wrap } from "../pattern/core.js";
+import type { Patternable, PatternOf, Source } from "../types.js";
 
 export function toPattern<T>(arg: Patternable<T>): PatternOf<T> {
   if (typeof arg === "string") return parse(arg) as PatternOf<T>;

@@ -47,6 +47,16 @@ test("event probabilities are sampled on the whole, independent of clipping", ()
   expect(() => values(p.undegradeBy("-1"))).toThrow(MiniParseError);
 });
 
+test("mapping a value or merging controls preserves the next random stream", () => {
+  const first = pure(1).fast(16).degrade();
+  const starts = (p: PatternOf<unknown>) => queryArc(p, -2, 3).map((h) => h.whole?.begin.toString());
+  const expected = starts(first.degrade());
+  expect(expected.length).toBeLessThan(starts(first).length);
+  expect(starts(first.add(1).degrade())).toEqual(expected);
+  expect(starts(first.gain(0.5).pan(0.1).degrade())).toEqual(expected);
+  expect(starts(first.add(1).n().gain(0.5).undegrade())).toEqual(starts(first.undegrade()));
+});
+
 test("when fragments never reroll the same voice", () => {
   const p = pure("x")
     .when("x ~ x ~", (x) => x)

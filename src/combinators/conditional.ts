@@ -1,9 +1,9 @@
-import { booleans, numberAt, numbers, positiveInt } from "../compile/coerce";
-import type { Fraction } from "../fraction";
-import { checkSize } from "../pattern/affine";
-import { pattern, sampleValue, wrap } from "../pattern/core";
-import { cycles, duration, type Hap, midpoint, sect, slice, span, type TimeSpan } from "../span";
-import type { PatFn, Patternable, PatternOf, Source } from "../types";
+import { booleans, numberAt, numbers, positiveInt } from "../compile/coerce.js";
+import type { Fraction } from "../fraction.js";
+import { checkSize } from "../pattern/affine.js";
+import { pattern, sampleValue, wrap } from "../pattern/core.js";
+import { cycles, duration, type Hap, midpoint, sect, slice, span, type TimeSpan } from "../span.js";
+import type { PatFn, Patternable, PatternOf, Source } from "../types.js";
 
 /** Merge overlapping true windows before querying either branch. */
 function during<T>(test: PatternOf<boolean>, fn: PatFn<T>, p: Source<T>): PatternOf<T> {

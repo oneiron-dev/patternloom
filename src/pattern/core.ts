@@ -1,9 +1,10 @@
-import { Frac, type Fraction } from "../fraction";
-import { fail } from "../parser/errors";
-import { cycles, type Hap, midpoint, sect, span, type TimeSpan } from "../span";
-import type { Pattern, PatternOf, Source } from "../types";
-import { Fluent } from "./fluent";
-import { samplerFor } from "./sampling";
+import { Frac, type Fraction } from "../fraction.js";
+import { fail } from "../parser/errors.js";
+import { cycles, type Hap, midpoint, sect, span, type TimeSpan } from "../span.js";
+import type { Pattern, PatternOf, Source } from "../types.js";
+import { Fluent } from "./fluent.js";
+import { inheritRandomDepth } from "./order.js";
+import { samplerFor } from "./sampling.js";
 
 // Keep Function.prototype (call, bind, etc.) and share one set of fluent methods.
 Object.setPrototypeOf(Fluent.prototype, Function.prototype);
@@ -69,7 +70,12 @@ export function sampleValue<T>(source: Source<T>, at: Fraction): T[] {
   if (haps.every((h) => h.whole)) return haps.map((h) => h.value);
   // A bare callback can hide a continuous source. Query a window centered
   // exactly on the point so the signal sees its true sampling position.
-  const radius = Frac(1, 2);
+  // Avoid straddling an interior cycle boundary. A per-cycle transform
+  // such as rev would otherwise sample two differently clipped midpoints.
+  const phase = at.cyclePos();
+  const left = phase.n === 0n ? Frac(1, 2) : phase;
+  const right = Frac(1).sub(phase);
+  const radius = left.lt(right) ? left : right;
   const signals = p(span(at.sub(radius), at.add(radius))).filter(
     (h) => !h.whole && h.part.begin.lte(at) && at.lt(h.part.end),
   );
@@ -79,5 +85,6 @@ export function sampleValue<T>(source: Source<T>, at: Fraction): T[] {
 
 export function mapValues<T, U>(source: Source<T>, fn: (value: T, hap: Hap<T>) => U): PatternOf<U> {
   const p = wrap(source);
-  return pattern((q) => p(q).map((h) => ({ ...h, value: fn(h.value, h) })), p.nature);
+  const mapped = pattern((q) => p(q).map((h) => ({ ...h, value: fn(h.value, h) })), p.nature);
+  return inheritRandomDepth(p, mapped);
 }

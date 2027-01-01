@@ -1,6 +1,6 @@
-import { Frac, type Fraction } from "../fraction";
-import type { MiniValue } from "../parser/ast";
-import { duration, type Hap, sect, span, type TimeSpan } from "../span";
+import { Frac, type Fraction } from "../fraction.js";
+import type { MiniValue } from "../parser/ast.js";
+import { duration, type Hap, sect, span, type TimeSpan } from "../span.js";
 
 export interface Context {
   /** Absolute target cycle, unchanged by step-local time transforms. */

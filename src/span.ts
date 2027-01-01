@@ -1,4 +1,4 @@
-import { Frac, type Fraction } from "./fraction";
+import { Frac, type Fraction } from "./fraction.js";
 
 /** A half-open interval measured in cycles. */
 export interface TimeSpan {

@@ -8,20 +8,50 @@
   "files": [
     "dist",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "project/v1.schema.json",
+    "examples/river-glass.json",
+    "docs/INTEGRATION.md",
+    "docs/GRAMMAR.md",
+    "docs/NOTATION-SPEC.md",
+    "docs/INTERFACE.md"
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs"
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./events": {
+      "types": "./dist/src/events.d.ts",
+      "import": "./dist/events.mjs",
+      "default": "./dist/events.mjs"
+    },
+    "./project": {
+      "types": "./dist/project/index.d.ts",
+      "import": "./dist/project.mjs",
+      "default": "./dist/project.mjs"
+    },
+    "./project/v1.schema.json": "./project/v1.schema.json",
+    "./audio": {
+      "types": "./dist/audio/index.d.ts",
+      "import": "./dist/audio.mjs",
+      "default": "./dist/audio.mjs"
     }
   },
-  "types": "./dist/index.d.ts",
+  "types": "./dist/src/index.d.ts",
+  "bin": {
+    "patternloom": "./dist/patternloom.mjs"
+  },
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "lint": "biome lint src tests examples",
-    "build": "tsc -p tsconfig.build.json && bun build src/index.ts --format esm --target browser --outfile dist/index.mjs"
+    "lint": "biome lint src project audio bin scripts tests examples",
+    "build": "bun run scripts/build.ts",
+    "smoke": "bun run build && bun run scripts/smoke.ts",
+    "prepack": "bun run build",
+    "studio": "bun run examples/studio/serve.ts",
+    "studio:build": "bun run examples/studio/serve.ts --build"
   },
   "dependencies": {},
   "devDependencies": {

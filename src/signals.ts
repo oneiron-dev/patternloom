@@ -1,7 +1,7 @@
-import { Frac, type Fraction } from "./fraction";
-import { fail } from "./parser/errors";
-import { signal } from "./pattern/core";
-import { rand01 } from "./random";
+import { Frac, type Fraction } from "./fraction.js";
+import { fail } from "./parser/errors.js";
+import { signal } from "./pattern/core.js";
+import { rand01 } from "./random.js";
 
 function wave(shape: (phase: number) => number) {
   return signal((t) => shape(t.cyclePos().toNumber()));

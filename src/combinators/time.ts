@@ -1,12 +1,12 @@
-import { numberAt, numbers, positiveInt } from "../compile/coerce";
-import { Frac, type Fraction } from "../fraction";
-import { fail } from "../parser/errors";
-import { byCycle, checkSize, remap } from "../pattern/affine";
-import { pattern, query, sampleValue, wrap } from "../pattern/core";
-import { inheritOrder } from "../pattern/order";
-import { registerSampler, samplerFor } from "../pattern/sampling";
-import { cycles, duration, type Hap, midpoint, sect, slice, span, type TimeSpan } from "../span";
-import type { Patternable, PatternOf, Source } from "../types";
+import { numberAt, numbers, positiveInt } from "../compile/coerce.js";
+import { Frac, type Fraction } from "../fraction.js";
+import { fail } from "../parser/errors.js";
+import { byCycle, checkSize, remap } from "../pattern/affine.js";
+import { pattern, query, sampleValue, wrap } from "../pattern/core.js";
+import { inheritOrder } from "../pattern/order.js";
+import { registerSampler, samplerFor } from "../pattern/sampling.js";
+import { cycles, duration, type Hap, midpoint, sect, slice, span, type TimeSpan } from "../span.js";
+import type { Patternable, PatternOf, Source } from "../types.js";
 
 // Mixed stacks need the same source-time mapping when sampled at an instant.
 function mapSampleTime<T>(
