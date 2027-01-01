@@ -36,10 +36,10 @@ from dawn to night. Listen for the echo on the harp at dusk. The notes, tempo
 and instruments stay the same.
 
 <p align="center">
-  <a href="https://oneiron-dev.github.io/patternloom/#dawn"><img width="24%" src="examples/studio/assets/river-dawn.webp" alt="Dawn, pink mist over the river"></a>
-  <a href="https://oneiron-dev.github.io/patternloom/#noon"><img width="24%" src="examples/studio/assets/river-noon.webp" alt="Noon, swallows in a clear blue sky"></a>
-  <a href="https://oneiron-dev.github.io/patternloom/#dusk"><img width="24%" src="examples/studio/assets/river-dusk.webp" alt="Dusk, the bridge in sunset light"></a>
-  <a href="https://oneiron-dev.github.io/patternloom/#night"><img width="24%" src="examples/studio/assets/river-night.webp" alt="Night, moonlight on the water"></a>
+  <a href="https://oneiron-dev.github.io/patternloom/#dawn"><img width="23%" src="examples/studio/assets/river-dawn.webp" alt="Dawn, pink mist over the river"></a>
+  <a href="https://oneiron-dev.github.io/patternloom/#noon"><img width="23%" src="examples/studio/assets/river-noon.webp" alt="Noon, swallows in a clear blue sky"></a>
+  <a href="https://oneiron-dev.github.io/patternloom/#dusk"><img width="23%" src="examples/studio/assets/river-dusk.webp" alt="Dusk, the bridge in sunset light"></a>
+  <a href="https://oneiron-dev.github.io/patternloom/#night"><img width="23%" src="examples/studio/assets/river-night.webp" alt="Night, moonlight on the water"></a>
 </p>
 
 At [dawn](https://oneiron-dev.github.io/patternloom/#dawn), a gentle chorus
@@ -97,12 +97,10 @@ type declarations and a JSON command-line interface.
 
 ## Choose an integration
 
-| Entry point | What it does |
-| --- | --- |
-| `patternloom` | Parses notation, reports syntax issues and composes queryable patterns. |
-| `patternloom/events` | Converts onsets to seconds or polls for new events from a game or phone clock. |
-| `patternloom/project` | Reads and writes versioned projects, generates variations and gives you pitch or drum events. |
-| `patternloom/audio` | Plays a project, renders a WAV, or connects a single synth to your Web Audio graph. |
+- Use `patternloom` to parse notation, report syntax issues and compose patterns.
+- Use `patternloom/events` to convert onsets to seconds or poll for events from a game or phone clock.
+- Use `patternloom/project` to read and write projects, generate variations and turn tracks into pitches or drum events.
+- Use `patternloom/audio` to play a project, render a WAV or connect one synth to a Web Audio graph.
 
 ### A two-second game loop
 
