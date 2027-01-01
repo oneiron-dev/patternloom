@@ -44,8 +44,12 @@ export interface AstStepList extends AstBase {
 
 export type AstTerm = AstBareReplicate | AstElongate | AstOpChain;
 
-export interface AstBareReplicate extends AstBase { kind: "BareReplicate" }
-export interface AstElongate extends AstBase { kind: "Elongate" }
+export interface AstBareReplicate extends AstBase {
+  kind: "BareReplicate";
+}
+export interface AstElongate extends AstBase {
+  kind: "Elongate";
+}
 
 export interface AstOpChain extends AstBase {
   kind: "OpChain";
@@ -99,23 +103,26 @@ export interface AstPolymeter extends AstBase {
 
 type NodeMeta = Pick<AstBase, "id" | "span">;
 
-export type AstPostfix = NodeMeta & (
-  | { kind: "Fast"; factor: AstFactor }
-  | { kind: "Slow"; factor: AstFactor }
-  | { kind: "Replicate"; count: number }
-  | { kind: "Weight"; weight: number }
-  | { kind: "Euclid"; pulses: AstEuArg; steps: AstEuArg; rotation?: AstEuArg }
-  | { kind: "Degrade"; probability: Fraction }
-);
+export type AstPostfix = NodeMeta &
+  (
+    | { kind: "Fast"; factor: AstFactor }
+    | { kind: "Slow"; factor: AstFactor }
+    | { kind: "Replicate"; count: number }
+    | { kind: "Weight"; weight: number }
+    | { kind: "Euclid"; pulses: AstEuArg; steps: AstEuArg; rotation?: AstEuArg }
+    | { kind: "Degrade"; probability: Fraction }
+  );
 
-export type AstFactor = NodeMeta & (
-  | { kind: "NumberFactor"; value: Fraction; raw: string }
-  | { kind: "SubgroupFactor"; subgroup: AstSubgroup }
-  | { kind: "AlternationFactor"; alternation: AstAlternation }
-);
+export type AstFactor = NodeMeta &
+  (
+    | { kind: "NumberFactor"; value: Fraction; raw: string }
+    | { kind: "SubgroupFactor"; subgroup: AstSubgroup }
+    | { kind: "AlternationFactor"; alternation: AstAlternation }
+  );
 
-export type AstEuArg = NodeMeta & (
-  | { kind: "IntEuArg"; value: number; raw: string }
-  | { kind: "SubgroupEuArg"; subgroup: AstSubgroup }
-  | { kind: "AlternationEuArg"; alternation: AstAlternation }
-);
+export type AstEuArg = NodeMeta &
+  (
+    | { kind: "IntEuArg"; value: number; raw: string }
+    | { kind: "SubgroupEuArg"; subgroup: AstSubgroup }
+    | { kind: "AlternationEuArg"; alternation: AstAlternation }
+  );

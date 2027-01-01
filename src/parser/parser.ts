@@ -1,7 +1,18 @@
 import { decimal, Frac, type Fraction } from "../fraction";
 import type {
-  AstAlternation, AstChoice, AstDotGroup, AstEuArg, AstFactor, AstOpChain,
-  AstPostfix, AstPrimary, AstRoot, AstStack, AstStepList, AstSubgroup, AstTerm,
+  AstAlternation,
+  AstChoice,
+  AstDotGroup,
+  AstEuArg,
+  AstFactor,
+  AstOpChain,
+  AstPostfix,
+  AstPrimary,
+  AstRoot,
+  AstStack,
+  AstStepList,
+  AstSubgroup,
+  AstTerm,
 } from "./ast";
 import { Diagnostics, type ParseOptions, type ParseResult } from "./errors";
 import { scan } from "./scanner";
@@ -25,8 +36,11 @@ export function parseAst(input: string, options: ParseOptions = {}): ParseResult
   const diagnostics = new Diagnostics(input.slice(0, maxLength), options);
   const tokens = scan(input.length > maxLength ? "" : input);
   if (input.length > maxLength) {
-    diagnostics.report("E_LIMIT_EXCEEDED", { start: maxLength, end: maxLength },
-      `Pattern exceeds ${maxLength} UTF-16 code units.`);
+    diagnostics.report(
+      "E_LIMIT_EXCEEDED",
+      { start: maxLength, end: maxLength },
+      `Pattern exceeds ${maxLength} UTF-16 code units.`,
+    );
   }
   const root = new Parser(input, tokens, diagnostics, options.strict).parse();
   return diagnostics.result(root);
@@ -104,10 +118,16 @@ class Parser {
     const groups = [this.stepList()];
     while (this.current.raw === ".") {
       const dot = this.take();
-      if (!/[ \r\n\t]/.test(this.source.charAt(dot.start - 1)) ||
-          !/[ \r\n\t]/.test(this.source.charAt(dot.end))) {
-        this.diagnostics.report("E_DOT_REQUIRES_WHITESPACE", dot,
-          "Group with a dot surrounded by whitespace.", ["space . space"]);
+      if (
+        !/[ \r\n\t]/.test(this.source.charAt(dot.start - 1)) ||
+        !/[ \r\n\t]/.test(this.source.charAt(dot.end))
+      ) {
+        this.diagnostics.report(
+          "E_DOT_REQUIRES_WHITESPACE",
+          dot,
+          "Group with a dot surrounded by whitespace.",
+          ["space . space"],
+        );
       } else if (this.strict) {
         this.diagnostics.report("W_TIDAL_ONLY_DOT_GROUP", dot, "Dot grouping is a Tidal extension.");
       }
@@ -129,11 +149,19 @@ class Parser {
         this.take();
         const repeat = token.raw === "!";
         if (repeat && this.adjacent && this.current.kind === "number") {
-          this.diagnostics.report("E_UNEXPECTED_TOKEN", token,
-            "Attach a counted repeat directly to its step.", ["step!count"]);
+          this.diagnostics.report(
+            "E_UNEXPECTED_TOKEN",
+            token,
+            "Attach a counted repeat directly to its step.",
+            ["step!count"],
+          );
         } else if (!terms.length) {
-          this.diagnostics.report(repeat ? "E_LEADING_REPLICATE" : "E_LEADING_ELONGATION", token,
-            `'${token.raw}' needs a preceding step.`, [{ kind: "rule", label: `term before ${token.raw}` }]);
+          this.diagnostics.report(
+            repeat ? "E_LEADING_REPLICATE" : "E_LEADING_ELONGATION",
+            token,
+            `'${token.raw}' needs a preceding step.`,
+            [{ kind: "rule", label: `term before ${token.raw}` }],
+          );
         } else {
           terms.push({ kind: repeat ? "BareReplicate" : "Elongate", ...this.finish(start) });
         }
@@ -154,16 +182,22 @@ class Parser {
     while (primary && this.adjacent && operators.has(this.current.raw)) {
       if (this.current.raw === "!") {
         const next = this.tokens[this.index + 1];
-        if (next.start !== this.current.end ||
-            (next.kind !== "number" && next.raw !== "[" && next.raw !== "<")) break;
+        if (
+          next.start !== this.current.end ||
+          (next.kind !== "number" && next.raw !== "[" && next.raw !== "<")
+        )
+          break;
       }
       const postfix = this.postfix();
       if (!postfix) break;
       postfixes.push(postfix);
       // Nested groups also contribute to the eventual query call depth.
       if (++this.operatorDepth > maxOperators) {
-        this.diagnostics.report("E_LIMIT_EXCEEDED", postfix.span,
-          `More than ${maxOperators} nested postfix operators.`);
+        this.diagnostics.report(
+          "E_LIMIT_EXCEEDED",
+          postfix.span,
+          `More than ${maxOperators} nested postfix operators.`,
+        );
         this.index = this.tokens.length - 1;
         break;
       }
@@ -184,30 +218,55 @@ class Parser {
       if (raw === "[") return { kind: "Subgroup", sequence, ...this.finish(mark) };
       if (raw === "<") return { kind: "Alternation", sequence, ...this.finish(mark) };
       const stepsPerCycle = this.adjacent && this.accept("%") ? this.factor("%") : undefined;
-      return { kind: "Polymeter", sequence, ...this.finish(mark), ...(stepsPerCycle && { stepsPerCycle }) };
+      return {
+        kind: "Polymeter",
+        sequence,
+        ...this.finish(mark),
+        ...(stepsPerCycle && { stepsPerCycle }),
+      };
     }
     if (token.kind !== "word" && token.kind !== "number") {
-      this.diagnostics.report(token.kind === "invalid" ? "E_INVALID_WORD_CHARACTER" : "E_UNEXPECTED_TOKEN",
-        token, `Unexpected '${raw}' at the start of a step.`, [{ kind: "rule", label: "step" }]);
+      this.diagnostics.report(
+        token.kind === "invalid" ? "E_INVALID_WORD_CHARACTER" : "E_UNEXPECTED_TOKEN",
+        token,
+        `Unexpected '${raw}' at the start of a step.`,
+        [{ kind: "rule", label: "step" }],
+      );
       return;
     }
     if (adjacent && (previous.kind === "word" || previous.kind === "number") && raw.startsWith(".")) {
-      this.diagnostics.report("E_DOT_REQUIRES_WHITESPACE", token,
-        "Separate decimal values with whitespace.", ["whitespace"]);
+      this.diagnostics.report(
+        "E_DOT_REQUIRES_WHITESPACE",
+        token,
+        "Separate decimal values with whitespace.",
+        ["whitespace"],
+      );
     }
     // Numeric drum-machine names such as 808:4 are also sample banks.
     if ((token.kind === "word" || unsigned.test(raw)) && this.adjacent && this.accept(":")) {
       const index = this.current;
       if (!this.adjacent || !unsigned.test(index.raw)) {
-        this.diagnostics.report(index.kind === "eof" ? "E_UNEXPECTED_EOF" : "E_UNEXPECTED_TOKEN",
-          index, "Expected a sample index directly after ':'.", ["non-negative integer index"]);
+        this.diagnostics.report(
+          index.kind === "eof" ? "E_UNEXPECTED_EOF" : "E_UNEXPECTED_TOKEN",
+          index,
+          "Expected a sample index directly after ':'.",
+          ["non-negative integer index"],
+        );
         return;
       }
       this.take();
       const meta = this.finish(mark);
       if (this.role) this.nonNumeric(token);
-      return { kind: "Atom", ...meta, token: { kind: "SampleIndex", name: raw,
-        index: this.integer(index), raw: this.source.slice(token.start, index.end) } };
+      return {
+        kind: "Atom",
+        ...meta,
+        token: {
+          kind: "SampleIndex",
+          name: raw,
+          index: this.integer(index),
+          raw: this.source.slice(token.start, index.end),
+        },
+      };
     }
     if (token.kind === "word") {
       if (this.role) this.nonNumeric(token);
@@ -229,8 +288,12 @@ class Parser {
     const empty = this.current.raw === close;
     const sequence = this.sequence();
     this.close(open, close);
-    if (empty) this.diagnostics.report("W_EMPTY_GROUP", { start: open.start, end: this.tokens[this.index - 1].end },
-      "Empty group produces silence.");
+    if (empty)
+      this.diagnostics.report(
+        "W_EMPTY_GROUP",
+        { start: open.start, end: this.tokens[this.index - 1].end },
+        "Empty group produces silence.",
+      );
     this.depth--;
     this.role = parent;
     return sequence;
@@ -238,9 +301,17 @@ class Parser {
 
   private close(open: Token, close: string) {
     if (!this.accept(close)) {
-      this.diagnostics.report("E_UNCLOSED_BRACKET", this.current, `Unclosed '${open.raw}' group.`,
+      this.diagnostics.report(
+        "E_UNCLOSED_BRACKET",
+        this.current,
+        `Unclosed '${open.raw}' group.`,
         [{ kind: "token", label: close }],
-        { related: [{ message: `'${open.raw}' opened here`, position: this.diagnostics.position(open.start) }] });
+        {
+          related: [
+            { message: `'${open.raw}' opened here`, position: this.diagnostics.position(open.start) },
+          ],
+        },
+      );
     }
   }
 
@@ -260,7 +331,9 @@ class Parser {
         this.take();
         probability = this.number(arg);
         if (!/^(?:0|0?\.\d+|1(?:\.0+)?)$/.test(arg.raw)) {
-          this.diagnostics.report("E_PROBABILITY_RANGE", arg, "Probability must be in [0,1].", ["0 to 1"]);
+          this.diagnostics.report("E_PROBABILITY_RANGE", arg, "Probability must be in [0,1].", [
+            "0 to 1",
+          ]);
         }
       }
       return { kind: "Degrade", probability, ...this.finish(mark) };
@@ -272,22 +345,31 @@ class Parser {
     if (arg.kind === "number") this.take();
     if (op.raw === "@") {
       if (!unsigned.test(arg.raw)) {
-        this.diagnostics.report("E_WEIGHT_INTEGER", arg, "Weight '@' expects a positive integer.",
-          ["positive integer weight"], { hint: "Use '@2' or explicit grouping instead of a fractional weight." });
+        this.diagnostics.report(
+          "E_WEIGHT_INTEGER",
+          arg,
+          "Weight '@' expects a positive integer.",
+          ["positive integer weight"],
+          { hint: "Use '@2' or explicit grouping instead of a fractional weight." },
+        );
         return;
       }
       const weight = this.integer(arg);
-      if (weight === 0) this.diagnostics.report("E_WEIGHT_POSITIVE", arg,
-        "Weight must be positive.", ["integer >= 1"]);
+      if (weight === 0)
+        this.diagnostics.report("E_WEIGHT_POSITIVE", arg, "Weight must be positive.", ["integer >= 1"]);
       return { kind: "Weight", weight, ...this.finish(mark) };
     }
     if (!/^-?\d+$/.test(arg.raw)) {
-      this.diagnostics.report("E_REPLICATE_INTEGER", arg, "Repeat count must be an integer.", ["integer count"]);
+      this.diagnostics.report("E_REPLICATE_INTEGER", arg, "Repeat count must be an integer.", [
+        "integer count",
+      ]);
       return;
     }
     const count = this.integer(arg);
-    if (arg.raw.startsWith("-")) this.diagnostics.report("E_REPLICATE_NONNEGATIVE", arg,
-      "Repeat count must be non-negative.", ["integer >= 0"]);
+    if (arg.raw.startsWith("-"))
+      this.diagnostics.report("E_REPLICATE_NONNEGATIVE", arg, "Repeat count must be non-negative.", [
+        "integer >= 0",
+      ]);
     return { kind: "Replicate", count, ...this.finish(mark) };
   }
 
@@ -302,8 +384,8 @@ class Parser {
       return { kind: "NumberFactor", ...this.finish(mark), raw: arg.raw, value };
     }
     if (this.adjacent && (arg.raw === "[" || arg.raw === "<")) {
-      if (operator === "/" && this.strict) this.diagnostics.report("W_PATTERNED_SLOW_EXTENSION", arg,
-        "Patterned slow is an extension.");
+      if (operator === "/" && this.strict)
+        this.diagnostics.report("W_PATTERNED_SLOW_EXTENSION", arg, "Patterned slow is an extension.");
       const value = this.argumentGroup(role);
       return value.kind === "Subgroup"
         ? { kind: "SubgroupFactor", ...this.finish(mark), subgroup: value }
@@ -325,8 +407,12 @@ class Parser {
       if (this.current.kind === "eof" || (closers.has(this.current.raw) && this.current.raw !== ")")) {
         this.close(open, ")");
       } else {
-        this.diagnostics.report("E_UNEXPECTED_TOKEN", this.current,
-          "Expected ',' before Euclidean step count.", [{ kind: "token", label: "," }]);
+        this.diagnostics.report(
+          "E_UNEXPECTED_TOKEN",
+          this.current,
+          "Expected ',' before Euclidean step count.",
+          [{ kind: "token", label: "," }],
+        );
         this.accept(")");
       }
       return;
@@ -334,16 +420,28 @@ class Parser {
     const steps = this.euArg("steps");
     const rotation = this.accept(",") ? this.euArg("rotation") : undefined;
     if (this.current.raw === ",") {
-      this.diagnostics.report("E_UNEXPECTED_TOKEN", this.current,
-        "Euclidean rhythms accept two or three arguments.", [{ kind: "token", label: ")" }]);
+      this.diagnostics.report(
+        "E_UNEXPECTED_TOKEN",
+        this.current,
+        "Euclidean rhythms accept two or three arguments.",
+        [{ kind: "token", label: ")" }],
+      );
       while (this.current.kind !== "eof" && !closers.has(this.current.raw)) this.take();
     }
     this.close(open, ")");
     if (!pulses || !steps) return;
-    if (pulses.kind === "IntEuArg" && steps.kind === "IntEuArg" &&
-        steps.value > 0 && pulses.value > steps.value) {
-      this.diagnostics.report("E_EUCLID_PULSES_RANGE", pulses.span,
-        "Euclidean pulse count exceeds step count.", [`0 to ${steps.value}`]);
+    if (
+      pulses.kind === "IntEuArg" &&
+      steps.kind === "IntEuArg" &&
+      steps.value > 0 &&
+      pulses.value > steps.value
+    ) {
+      this.diagnostics.report(
+        "E_EUCLID_PULSES_RANGE",
+        pulses.span,
+        "Euclidean pulse count exceeds step count.",
+        [`0 to ${steps.value}`],
+      );
     }
     return { kind: "Euclid", ...this.finish(mark), pulses, steps, ...(rotation && { rotation }) };
   }
@@ -360,8 +458,9 @@ class Parser {
         : { kind: "AlternationEuArg", ...this.finish(mark), alternation: value };
     }
     if (token.kind !== "number") {
-      this.diagnostics.report("E_EUCLID_ARG_INTEGER", token,
-        `Expected Euclidean ${role}.`, ["integer or pattern"]);
+      this.diagnostics.report("E_EUCLID_ARG_INTEGER", token, `Expected Euclidean ${role}.`, [
+        "integer or pattern",
+      ]);
       return;
     }
     this.take();
@@ -371,19 +470,26 @@ class Parser {
   }
 
   private missing(operator: string) {
-    this.diagnostics.report("E_EMPTY_OPERATOR_ARGUMENT", this.current,
-      `Expected a value directly after '${operator}'.`, ["operator argument"]);
+    this.diagnostics.report(
+      "E_EMPTY_OPERATOR_ARGUMENT",
+      this.current,
+      `Expected a value directly after '${operator}'.`,
+      ["operator argument"],
+    );
   }
 
   private nonNumeric(token: Token) {
-    this.diagnostics.report("E_NUMERIC_COERCION", token,
-      "Operator patterns require numeric values.", ["number"]);
+    this.diagnostics.report("E_NUMERIC_COERCION", token, "Operator patterns require numeric values.", [
+      "number",
+    ]);
   }
 
   private integer(token: Token): number {
     const n = Number(token.raw);
-    if (!Number.isSafeInteger(n)) this.diagnostics.report("E_UNSAFE_NUMBER", token,
-      "Integer exceeds the safe number range.", ["safe integer"]);
+    if (!Number.isSafeInteger(n))
+      this.diagnostics.report("E_UNSAFE_NUMBER", token, "Integer exceeds the safe number range.", [
+        "safe integer",
+      ]);
     return n;
   }
 
@@ -395,8 +501,12 @@ class Parser {
     const exact = decimal(token.raw);
     const n = exact.toNumber();
     if (!Number.isFinite(n) || Math.abs(n) > Number.MAX_SAFE_INTEGER || !Frac(n).equals(exact)) {
-      this.diagnostics.report("E_UNSAFE_NUMBER", token,
-        "This literal would lose precision as a number.", ["safe number"]);
+      this.diagnostics.report(
+        "E_UNSAFE_NUMBER",
+        token,
+        "This literal would lose precision as a number.",
+        ["safe number"],
+      );
     }
     return exact;
   }
@@ -404,20 +514,30 @@ class Parser {
   // Apply the same scalar constraints to values inside patterned arguments.
   private validate(token: Token, value: Fraction, role: NumericRole) {
     if (role === "speed") {
-      if (value.n <= 0n) this.diagnostics.report("E_FACTOR_POSITIVE", token,
-        "Speed factors must be positive.", ["positive factor"]);
+      if (value.n <= 0n)
+        this.diagnostics.report("E_FACTOR_POSITIVE", token, "Speed factors must be positive.", [
+          "positive factor",
+        ]);
     } else if (role === "polymeter") {
-      if (value.n <= 0n || value.d !== 1n) this.diagnostics.report("E_POLYMETER_STEPS_POSITIVE", token,
-        "Polymeter requires a positive integer step count.", ["positive integer"]);
+      if (value.n <= 0n || value.d !== 1n)
+        this.diagnostics.report(
+          "E_POLYMETER_STEPS_POSITIVE",
+          token,
+          "Polymeter requires a positive integer step count.",
+          ["positive integer"],
+        );
     } else if (token.raw.includes(".")) {
-      this.diagnostics.report("E_EUCLID_ARG_INTEGER", token,
-        "Euclidean arguments must be integers.", ["integer"]);
+      this.diagnostics.report("E_EUCLID_ARG_INTEGER", token, "Euclidean arguments must be integers.", [
+        "integer",
+      ]);
     } else if (role === "steps" && value.n <= 0n) {
-      this.diagnostics.report("E_EUCLID_STEPS_POSITIVE", token,
-        "Euclidean steps must be positive.", ["positive integer"]);
+      this.diagnostics.report("E_EUCLID_STEPS_POSITIVE", token, "Euclidean steps must be positive.", [
+        "positive integer",
+      ]);
     } else if (role === "pulses" && value.n < 0n) {
-      this.diagnostics.report("E_EUCLID_PULSES_RANGE", token,
-        "Euclidean pulses cannot be negative.", ["integer >= 0"]);
+      this.diagnostics.report("E_EUCLID_PULSES_RANGE", token, "Euclidean pulses cannot be negative.", [
+        "integer >= 0",
+      ]);
     }
   }
 }
