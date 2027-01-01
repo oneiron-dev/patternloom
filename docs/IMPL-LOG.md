@@ -8,3 +8,17 @@ The parser and runtime follow the supplied design and fixtures. Implementation a
 * **3 · Lowering** — Weighted IR, local affine time, independent polymeter and deterministic choices. Included the postfix renderer here because it composes directly into step compilation. Nested rate cancellation, partial queries and sample descriptor isolation are covered. The verbal half-rest example in §6.10 conflicts with §§6.3 and 6.15, so `~ _ bd` starts the drum at 2/3. Patterned speeds resample per target cycle, which can change a sustained whole at a factor boundary. The Bjorklund implementation preserves the final singleton remainder for the required 10010010 orientation.
 * **4 · Runtime** — Callable patterns share fluent methods with free functions. Verified transforms, structure, controls, signals and probabilistic layering with independent split-window probes. Mixed stacks sample continuous voices at the requested point, and coincident voices retain their random stream after clipping. Palindrome reverses even cycles and echoWith numbers copies from one per DESIGN. Fractional scale degrees round down.
 * **5 · Public API** — Exported the parser, structured diagnostics, signals, primitive types and combinators. API verification covered 12,000 generated inputs. Runtime-only checks (e.g. changing Euclidean arguments) may still raise MiniParseError on a future query.
+* **6 · Acceptance** — The original 15 golden and 10 ambiguity cases pass unchanged. Full integration reached 170 passing tests, including seeded syntax generation, negative cycles, exact clipping and slice invariance. The fixture decisions are listed below.
+
+| Case | Verified behavior |
+| --- | --- |
+| amb01 | Positive Euclidean rotation shifts onsets left. |
+| amb02 | The first layer sets the bare polymeter rate. |
+| amb03 | Signals sample slice midpoints. |
+| amb04 | Bare bang repeats the whole preceding group. |
+| amb05 | Leading bang and underscore report errors. |
+| amb06 | A dash before a digit is a sign, otherwise a rest. |
+| amb07 | Nested choice rolls once per absolute cycle. |
+| amb08 | Scale resolves the degree even with a sound source. |
+| amb09 | Weights are positive integers. |
+| amb10 | Fixed event streams survive split queries and probability edits. |
