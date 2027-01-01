@@ -46,7 +46,7 @@ for (const fixture of ambiguity.cases) {
         const issues = lint(error.input).filter((issue) => issue.severity === "error");
         expect(
           issues.map(({ code, position, expected }) => ({
-            code,
+            code: String(code),
             position: position.offset,
             expected: expected.map((item) => item.label),
           })),
